@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modul 2 — Tetapan Kc dan Kp</title>
     <script>
-      MathJax = { tex: { inlineMath: [['$','$'],['\(','\)']], displayMath: [['$$','$$'],['\[','\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
+      MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -49,7 +49,7 @@
     <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
                 <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
-                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-calculator text-chem-500 mr-2"></i> KEGIATAN 2: Merumuskan Tetapan (K_c dan K_p)</h2>
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-calculator text-chem-500 mr-2"></i> KEGIATAN 2: Merumuskan Tetapan ($K_c$ dan $K_p$)</h2>
                 </div>
                 <div class="p-6 md:p-8 space-y-6">
                     
@@ -61,7 +61,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <!-- Penjelasan Kc -->
                             <div class="bg-white p-4 rounded-lg border border-slate-200">
-                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Konsentrasi (K_c)</h4>
+                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Konsentrasi ($K_c$)</h4>
                                 <ul class="list-disc pl-4 text-sm text-slate-700 space-y-1">
                                     <li>Dihitung berdasarkan nilai <strong>konsentrasi molar (M)</strong>.</li>
                                     <li>Hanya berlaku untuk zat berwujud <strong>gas (g)</strong> dan <strong>larutan (aq)</strong>.</li>
@@ -73,7 +73,7 @@
                             
                             <!-- Penjelasan Kp -->
                             <div class="bg-white p-4 rounded-lg border border-slate-200">
-                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Tekanan (K_p)</h4>
+                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Tekanan ($K_p$)</h4>
                                 <ul class="list-disc pl-4 text-sm text-slate-700 space-y-1">
                                     <li>Dihitung berdasarkan nilai <strong>tekanan parsial (P)</strong>.</li>
                                     <li>Hanya berlaku untuk zat berwujud <strong>gas (g)</strong> saja.</li>
@@ -92,7 +92,7 @@
                                 $$K_p = K_c(RT)^{\Delta n}$$
                             </div>
                             <div class="text-xs text-slate-500 math-line">
-                                <em>(Dimana \Delta n = \text{total koefisien produk gas} - \text{total koefisien reaktan gas})</em>
+                                <em>(Dimana $\Delta n = \text{total koefisien produk gas} - \text{total koefisien reaktan gas}$)</em>
                             </div>
                         </div>
                     </div>
@@ -183,7 +183,7 @@
                         <h3 class="text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri</h3>
                         <div class="space-y-5">
                             <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Berdasarkan persamaan reaksi di atas, tuliskan rumus Tetapan Kesetimbangan Konsentrasi (K_c)-nya!</label>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Berdasarkan persamaan reaksi di atas, tuliskan rumus Tetapan Kesetimbangan Konsentrasi ($K_c$)-nya!</label>
                                 <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="2" placeholder="Contoh format: Kc = [Produk] / [Reaktan] ..."></textarea>
                             </div>
                             <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
@@ -271,7 +271,7 @@
 
                         <!-- Soal 1: Kc dengan PCl5 -->
                         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
-                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-flask-vial text-blue-500 mr-1"></i> Soal 1 — Disosiasi $PCl_5$ (menghitung K_c)</h4>
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-flask-vial text-blue-500 mr-1"></i> Soal 1 — Disosiasi $PCl_5$ (menghitung $K_c$)</h4>
                             <p class="text-sm text-slate-700 mb-3">Dalam wadah tertutup bervolume <strong>1.0 L</strong> pada suhu tertentu, sebanyak <strong>1.0 mol</strong> gas $PCl_5$ dipanaskan hingga terurai menurut persamaan:</p>
                             <div class="bg-slate-50 p-3 rounded-lg text-center font-mono text-sm border border-slate-200 mb-3 math-line">
                                 $PCl_{5(g)} \rightleftharpoons PCl_{3(g)} + Cl_{2(g)}$
@@ -279,7 +279,7 @@
                             <p class="text-sm text-slate-700 mb-3">Pada keadaan setimbang, tercatat sebanyak <strong>0.6 mol</strong> $PCl_5$ telah terurai. Hitunglah:</p>
                             <div class="space-y-3">
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">a. Konsentrasi masing-masing zat (PCl_5, PCl_3, Cl_2) pada saat setimbang!</label>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">a. Konsentrasi masing-masing zat ($PCl_5$, $PCl_3$, $Cl_2$) pada saat setimbang!</label>
                                     <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan jawabanmu..."></textarea>
                                 </div>
                                 <div>
@@ -291,7 +291,7 @@
 
                         <!-- Soal 2: Kp dengan Haber-Bosch -->
                         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
-                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-industry text-orange-500 mr-1"></i> Soal 2 — Sintesis Amonia (menghitung K_p)</h4>
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-industry text-orange-500 mr-1"></i> Soal 2 — Sintesis Amonia (menghitung $K_p$)</h4>
                             <p class="text-sm text-slate-700 mb-3">Pada reaksi sintesis amonia <span class="font-mono">$N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$</span> di pabrik, pada suhu <strong>400°C</strong>, tekanan parsial gas saat setimbang diukur:</p>
                             <div class="bg-slate-50 p-3 rounded-lg text-center text-sm border border-slate-200 mb-3 math-line">
                                 $P_{N_2} = 0.20$ atm &nbsp; ; &nbsp; $P_{H_2} = 0.60$ atm &nbsp; ; &nbsp; $P_{NH_3} = 0.40$ atm
