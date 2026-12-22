@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2 — Tetapan Kc dan Kp</title>
+    <script>
+      MathJax = { tex: { inlineMath: [['$','$'],['\(','\)']], displayMath: [['$$','$$'],['\[','\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { chem: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',900:'#134e4a' } } } } };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        mjx-container { vertical-align: middle !important; line-height: 1 !important; padding: 0 0.05em !important; display: inline-block !important; color: #000 !important; font-weight: 600 !important; }
+        mjx-container[display="true"] { display: block !important; margin: 0.4em 0 !important; text-align: center; color: #000 !important; font-weight: 700 !important; }
+        mjx-container mjx-math mjx-mrow, mjx-container mjx-mi, mjx-container mjx-mn, mjx-container mjx-mo, mjx-container mjx-mtext { color: #000 !important; }
+        .math-line { line-height: 1.8 !important; }
+        .quiz-item, table, tr, thead, .keep-together { page-break-inside: avoid !important; break-inside: avoid !important; }
+        h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+        thead { display: table-header-group !important; }
+        @media print { body { background-color: white !important; color: #000 !important; } .no-print { display: none !important; } }
+    </style>
+</head>
+<body data-module="m2" class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-chem-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+                <i class="fa-solid fa-flask text-xl text-white/80"></i>
+                <div class="leading-tight">
+                    <p class="text-xs text-white/80">KimIero · Kesetimbangan Kimia</p>
+                    <p class="text-sm font-bold">Modul 2: Tetapan Kc dan Kp</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs sm:text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <button onclick="logout()" class="text-xs sm:text-sm bg-rose-500/30 hover:bg-rose-500/50 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1" title="Keluar dari akun">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-calculator text-chem-500 mr-2"></i> KEGIATAN 2: Merumuskan Tetapan ($K_c$ dan $K_p$)</h2>
+                </div>
+                <div class="p-6 md:p-8 space-y-6">
+                    
+                    <!-- Penjelasan Kc dan Kp -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-blue-900 mb-3"><i class="fa-solid fa-book-open mr-2"></i> Hukum Kesetimbangan dan Perbedaan $K_c$ vs $K_p$</h3>
+                        <p class="text-sm text-slate-700 mb-4">Hukum Aksi Massa menyatakan bahwa dalam keadaan setimbang, hasil kali konsentrasi/tekanan produk dibagi reaktan (masing-masing dipangkatkan koefisiennya) adalah bernilai tetap pada suhu tertentu.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Penjelasan Kc -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Konsentrasi ($K_c$)</h4>
+                                <ul class="list-disc pl-4 text-sm text-slate-700 space-y-1">
+                                    <li>Dihitung berdasarkan nilai <strong>konsentrasi molar (M)</strong>.</li>
+                                    <li>Hanya berlaku untuk zat berwujud <strong>gas (g)</strong> dan <strong>larutan (aq)</strong>.</li>
+                                    <li>Rumus umum untuk reaksi $aA + bB \rightleftharpoons cC + dD$ :
+                                        <div class="mt-2 mb-1 text-center font-mono font-bold text-base">$K_c = \frac{[C]^c [D]^d}{[A]^a [B]^b}$</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Penjelasan Kp -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">Tetapan Tekanan ($K_p$)</h4>
+                                <ul class="list-disc pl-4 text-sm text-slate-700 space-y-1">
+                                    <li>Dihitung berdasarkan nilai <strong>tekanan parsial (P)</strong>.</li>
+                                    <li>Hanya berlaku untuk zat berwujud <strong>gas (g)</strong> saja.</li>
+                                    <li>Rumus umum untuk reaksi $aA + bB \rightleftharpoons cC + dD$ :
+                                        <div class="mt-2 mb-1 text-center font-mono font-bold text-base">$K_p = \frac{(P_C)^c (P_D)^d}{(P_A)^a (P_B)^b}$</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-white p-4 rounded-lg border border-slate-200 text-sm text-slate-700 text-center shadow-sm space-y-4 keep-together">
+                            <div class="font-bold text-slate-800 math-line">
+                                Hubungan $K_p$ dan $K_c$:
+                            </div>
+                            <!-- Rumus utama sebagai DISPLAY MATH (blok terpusat) agar tidak overlap -->
+                            <div class="bg-slate-100 px-4 py-3 rounded-lg">
+                                $$K_p = K_c(RT)^{\Delta n}$$
+                            </div>
+                            <div class="text-xs text-slate-500 math-line">
+                                <em>(Dimana $\Delta n = \text{total koefisien produk gas} - \text{total koefisien reaktan gas}$)</em>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200">
+
+                    <div class="keep-together">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-table list-alt text-amber-500 mr-2"></i> Simulasi Tabel MRS (Interaktif)</h3>
+                    <p class="text-sm text-slate-700 mb-3">Perhatikan reaksi kesetimbangan pembentukan asam iodida berikut:<br>
+                    <span class="block text-center text-lg font-bold my-2 font-mono bg-slate-50 py-2 rounded-lg border border-slate-200">$H_{2(g)} + I_{2(g)} \rightleftharpoons 2HI_{(g)}$</span>
+                    </p>
+
+                    <!-- Data Eksperimen yang Jelas -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-3 text-sm text-slate-700">
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm"><i class="fa-solid fa-flask-vial text-blue-500 mr-1"></i>Data Eksperimen:</h4>
+                        <p class="mb-2">Pada suhu <strong>700 K</strong>, sebanyak <strong>1.0 mol gas $H_2$</strong> dan <strong>1.0 mol gas $I_2$</strong> dimasukkan ke dalam wadah tertutup bervolume <strong>1.0 liter</strong>. Awalnya belum ada $HI$ yang terbentuk.</p>
+                        <p class="mb-2">Setelah kesetimbangan tercapai, dilakukan pengukuran dan <strong>terdeteksi bahwa 0.5 mol gas $H_2$ telah bereaksi</strong> (terurai untuk membentuk produk).</p>
+                        <div class="bg-white p-3 rounded border border-slate-200 mt-2 text-xs text-slate-600">
+                            <strong>Petunjuk mengerjakan MRS:</strong>
+                            <ol class="list-decimal pl-5 mt-1 space-y-0.5">
+                                <li>Baris <strong>Mula-mula</strong> sudah diisi — itu kondisi awal sebelum reaksi.</li>
+                                <li>Baris <strong>Reaksi</strong>: isi perubahan konsentrasi. Reaktan berkurang (tanda minus), produk bertambah (tanda plus). Gunakan koefisien reaksi sebagai perbandingan stoikiometri.</li>
+                                <li>Baris <strong>Setimbang</strong> = Mula-mula + Reaksi. Hitung dan isi hasil akhirnya.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-700 font-semibold mb-2 bg-amber-50 p-2 rounded-lg border border-amber-200">
+                        <strong>Tugas 2:</strong> Berdasarkan data eksperimen di atas, lengkapilah Tabel MRS berikut. Tuliskan angka dengan tanda yang sesuai (negatif untuk reaktan yang berkurang, positif untuk produk yang bertambah).
+                    </p>
+
+                    <!-- Tabel Interaktif MRS -->
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-sm mb-3">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-chem-100 text-chem-900 text-sm">
+                                    <th class="p-2 border-b border-r border-slate-200">Komponen</th>
+                                    <th class="p-2 border-b border-r border-slate-200 font-mono">$H_2$</th>
+                                    <th class="p-2 border-b border-r border-slate-200 font-mono">$I_2$</th>
+                                    <th class="p-2 border-b border-slate-200 font-mono">$2HI$</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-sm text-slate-700 bg-slate-50">
+                                    <td class="p-2 border-b border-r border-slate-200 font-bold text-left">Mula-mula (M)</td>
+                                    <td class="p-2 border-b border-r border-slate-200">1.0</td>
+                                    <td class="p-2 border-b border-r border-slate-200">1.0</td>
+                                    <td class="p-2 border-b border-slate-200">0.0</td>
+                                </tr>
+                                <tr class="text-sm text-slate-700">
+                                    <td class="p-2 border-b border-r border-slate-200 font-bold text-left">Reaksi (M)</td>
+                                    <td class="p-2 border-b border-r border-slate-200">
+                                        <input type="text" id="rH2" placeholder="-0.5" class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                    <td class="p-2 border-b border-r border-slate-200">
+                                        <input type="text" id="rI2" placeholder="-..." class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                    <td class="p-2 border-b border-slate-200">
+                                        <input type="text" id="rHI" placeholder="+..." class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                </tr>
+                                <tr class="text-sm text-slate-700 bg-slate-50">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-left">Setimbang (M)</td>
+                                    <td class="p-2 border-r border-slate-200">
+                                        <input type="text" id="sH2" placeholder="..." class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                    <td class="p-2 border-r border-slate-200">
+                                        <input type="text" id="sI2" placeholder="..." class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                    <td class="p-2 border-slate-200">
+                                        <input type="text" id="sHI" placeholder="..." class="w-16 p-1.5 text-center border border-slate-300 rounded focus:ring-1 focus:ring-chem-500 outline-none transition">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="text-center mb-4 no-print">
+                        <button onclick="cekTabelMRS()" class="bg-chem-600 hover:bg-chem-700 text-white px-6 py-2.5 rounded-lg font-bold shadow-sm transition active:scale-95 text-sm"><i class="fa-solid fa-check mr-2"></i>Cek Jawaban Tabel</button>
+                        <p id="pesanTabelMRS" class="mt-3 text-sm font-semibold hidden rounded-md py-2 px-4 inline-block"></p>
+                    </div>
+                    </div> <!-- end .keep-together MRS -->
+
+                    <hr class="border-slate-200">
+
+                    <!-- Pertanyaan Inkuiri (Kc Kp) -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri</h3>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Berdasarkan persamaan reaksi di atas, tuliskan rumus Tetapan Kesetimbangan Konsentrasi ($K_c$)-nya!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="2" placeholder="Contoh format: Kc = [Produk] / [Reaktan] ..."></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Hitunglah nilai $K_c$ menggunakan nilai konsentrasi pada baris <strong>"Setimbang (M)"</strong> yang telah kamu lengkapi di tabel!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Tuliskan perhitungan dan hasil akhir nilai Kc-mu di sini..."></textarea>
+                            </div>
+                            <div class="bg-chem-50 p-5 rounded-xl border border-chem-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-chem-900 mb-2">3. Dalam aturan hukum kesetimbangan, mengapa wujud zat Padatan (s) dan Cairan Murni (l) tidak dimasukkan ke dalam perhitungan $K_c$ ataupun $K_p$?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- KONSEP Qc (Quotient Reaction) -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-divide text-amber-600 mr-2"></i> Konsep $Q_c$ (Reaction Quotient) — Menentukan Arah Reaksi</h3>
+                        <p class="text-sm text-slate-700 mb-4 bg-amber-50 p-3 rounded-lg border border-amber-200">
+                            $K_c$ hanya memberi tahu kita kondisi <em>saat sudah setimbang</em>. Tapi bagaimana jika kita ingin tahu <strong>arah reaksi dari kondisi awal tertentu</strong>? Di sinilah peran $Q_c$ (quotient reaksi). Rumusnya <strong>sama</strong> dengan $K_c$, bedanya $Q_c$ dihitung dari konsentrasi <strong>seketika</strong> (belum tentu setimbang), sedangkan $K_c$ dari konsentrasi <strong>setimbang</strong>.
+                        </p>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="text-center mb-4">
+                                <span class="font-mono text-base font-bold bg-slate-100 px-4 py-2 rounded">$Q_c = \dfrac{[C]^c [D]^d}{[A]^a [B]^b}$</span>
+                                <span class="text-xs text-slate-500 block mt-2">(pakai konsentrasi seketika, bukan setimbang)</span>
+                            </div>
+
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-table text-chem-500 mr-1"></i> Tabel Keputusan Arah Reaksi</h4>
+                            <div class="overflow-x-auto mb-4">
+                                <table class="w-full text-center border-collapse text-sm">
+                                    <thead>
+                                        <tr class="bg-chem-100 text-chem-900">
+                                            <th class="p-2.5 border border-slate-200">Kondisi</th>
+                                            <th class="p-2.5 border border-slate-200">Arah Reaksi</th>
+                                            <th class="p-2.5 border border-slate-200">Arti</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-700">
+                                        <tr class="bg-emerald-50">
+                                            <td class="p-2.5 border border-slate-200 font-bold">$Q_c < K_c$</td>
+                                            <td class="p-2.5 border border-slate-200">→ Reaksi maju ke kanan</td>
+                                            <td class="p-2.5 border border-slate-200 text-xs">Konsentrasi produk belum cukup, sistem membentuk lebih banyak produk</td>
+                                        </tr>
+                                        <tr class="bg-rose-50">
+                                            <td class="p-2.5 border border-slate-200 font-bold">$Q_c > K_c$</td>
+                                            <td class="p-2.5 border border-slate-200">← Reaksi balik ke kiri</td>
+                                            <td class="p-2.5 border border-slate-200 text-xs">Terlalu banyak produk, sistem membentuk kembali reaktan</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="p-2.5 border border-slate-200 font-bold">$Q_c = K_c$</td>
+                                            <td class="p-2.5 border border-slate-200">Sudah setimbang</td>
+                                            <td class="p-2.5 border border-slate-200 text-xs">Tidak ada pergeseran, laju maju = laju balik</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Latihan Qc -->
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <p class="text-sm font-semibold text-slate-700 mb-2"><i class="fa-solid fa-pencil text-amber-600 mr-1"></i>Latihan $Q_c$:</p>
+                                <p class="text-sm text-slate-700 mb-3">Diketahui reaksi $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$ memiliki $K_c = 0.50$ pada suhu tertentu. Pada suatu saat, diukur konsentrasi seketika: $[N_2] = 1.0$ M, $[H_2] = 1.0$ M, $[NH_3] = 2.0$ M. Tentukan:</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">a. Hitunglah nilai $Q_c$ pada kondisi seketika tersebut!</label>
+                                        <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="2" placeholder="Tuliskan perhitungan dan hasil Qc..."></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">b. Bandingkan $Q_c$ dengan $K_c$. Ke arah mana reaksi akan bergeser untuk mencapai kesetimbangan?</label>
+                                        <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- LATIHAN SOAL PERHITUNGAN Kc dan Kp -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-calculator text-emerald-600 mr-2"></i> Latihan Mandiri: Perhitungan $K_c$ dan $K_p$</h3>
+                        <p class="text-sm text-slate-700 mb-4 bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                            Kerjakan kedua soal berikut secara mandiri. Tuliskan langkah-langkah perhitunganmu dengan jelas agar mudah ditelusuri.
+                        </p>
+
+                        <!-- Soal 1: Kc dengan PCl5 -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-flask-vial text-blue-500 mr-1"></i> Soal 1 — Disosiasi $PCl_5$ (menghitung $K_c$)</h4>
+                            <p class="text-sm text-slate-700 mb-3">Dalam wadah tertutup bervolume <strong>1.0 L</strong> pada suhu tertentu, sebanyak <strong>1.0 mol</strong> gas $PCl_5$ dipanaskan hingga terurai menurut persamaan:</p>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center font-mono text-sm border border-slate-200 mb-3 math-line">
+                                $PCl_{5(g)} \rightleftharpoons PCl_{3(g)} + Cl_{2(g)}$
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">Pada keadaan setimbang, tercatat sebanyak <strong>0.6 mol</strong> $PCl_5$ telah terurai. Hitunglah:</p>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">a. Konsentrasi masing-masing zat ($PCl_5$, $PCl_3$, $Cl_2$) pada saat setimbang!</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan jawabanmu..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">b. Nilai $K_c$ pada suhu tersebut!</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan perhitungan dan hasil Kc..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2: Kp dengan Haber-Bosch -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-industry text-orange-500 mr-1"></i> Soal 2 — Sintesis Amonia (menghitung $K_p$)</h4>
+                            <p class="text-sm text-slate-700 mb-3">Pada reaksi sintesis amonia <span class="font-mono">$N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$</span> di pabrik, pada suhu <strong>400°C</strong>, tekanan parsial gas saat setimbang diukur:</p>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center text-sm border border-slate-200 mb-3 math-line">
+                                $P_{N_2} = 0.20$ atm &nbsp; ; &nbsp; $P_{H_2} = 0.60$ atm &nbsp; ; &nbsp; $P_{NH_3} = 0.40$ atm
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">a. Tuliskan rumus $K_p$ untuk reaksi ini!</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="2" placeholder="Contoh format: Kp = ..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">b. Hitunglah nilai $K_p$ pada suhu 400°C!</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan perhitungan dan hasil Kp..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">c. Apakah nilai $K_p$ ini menunjukkan reaksi yang menghasilkan amonia dengan baik? Mengapa? (Petunjuk: bandingkan dengan $K_p$ reaksi yang sudah optimal)</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <a href="index.html" class="text-sm text-slate-600 hover:text-slate-800 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button id="btnComplete" onclick="completeModule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition active:scale-95 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesai dan Kembali
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2"></h3>
+            <p id="modalMsg" class="text-slate-600 text-sm mb-6 whitespace-pre-line"></p>
+            <button onclick="closeModal()" class="w-full bg-chem-600 text-white py-2 rounded-lg font-semibold hover:bg-chem-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+/* ============================================================
+ * shared.js — KimIero Mini-LMS
+ * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
+ * Dipakai oleh: index.html + 5 modul HTML
+ * ============================================================ */
+
+// === KONFIGURASI ===
+const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
+
+const MODULES = [
+    { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
+    { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
+    { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
+    { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
+    { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
+];
+
+// === AUTH ===
+const STORAGE_USER_KEY = 'kimiero_user';
+
+function login(nama, kelas, absen, nis) {
+    const user = {
+        nama: nama.trim(),
+        kelas: kelas.trim(),
+        absen: absen.trim(),
+        nis: nis.trim(),
+        loginAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    return user;
+}
+
+function logout() {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    window.location.href = 'index.html';
+}
+
+function getCurrentUser() {
+    try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function requireLogin() {
+    if (!isLoggedIn()) {
+        alert('Kamu harus login dulu untuk mengakses modul.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
+
+// === PROGRESS TRACKING (USER-AWARE) ===
+// Key sekarang include NIS user supaya progress tidak bocor antar akun
+const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
+const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
+
+function getProgressKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getInputKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getModuleProgress(moduleId) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isModuleCompleted(moduleId) {
+    const p = getModuleProgress(moduleId);
+    return p && p.completed === true;
+}
+
+function isModuleUnlocked(moduleId) {
+    if (moduleId === 'm1') return true;
+    const idx = MODULES.findIndex(m => m.id === moduleId);
+    if (idx <= 0) return true;
+    const prevModule = MODULES[idx - 1];
+    return isModuleCompleted(prevModule.id);
+}
+
+function markModuleComplete(moduleId, scoreData, badgeEarned) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    const progress = {
+        completed: true,
+        score: scoreData?.totalScore ?? null,
+        pgScore: scoreData?.pgScore ?? null,
+        essayScore: scoreData?.essayScore ?? null,
+        detail: scoreData?.detail ?? '',
+                badgeEarned: badgeEarned !== false,
+        completedAt: new Date().toISOString()
+    };
+    localStorage.setItem(key, JSON.stringify(progress));
+    return progress;
+}
+
+        function isModuleBadgeEarned(moduleId) {
+            const p = getModuleProgress(moduleId);
+            return p && p.badgeEarned === true;
+        }
+
+function getOverallProgress() {
+    const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
+    return {
+        completed: completed,
+        total: MODULES.length,
+        percentage: Math.round(completed / MODULES.length * 100)
+    };
+}
+
+// === AUTO-SUBMIT KE SPREADSHEET ===
+async function submitToSpreadsheet(scoreData) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+        return { success: false, reason: "not_configured" };
+    }
+    const user = getCurrentUser();
+    if (!user) {
+        return { success: false, reason: "not_logged_in" };
+    }
+    const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama: user.nama,
+        kelas: user.kelas,
+        absen: user.absen,
+        nis: user.nis,
+        modul: scoreData.moduleId,
+        modulNama: scoreData.moduleName,
+        skorPG: scoreData.pgScore ?? 0,
+        skorEssay: scoreData.essayScore ?? 0,
+        skorTotal: scoreData.totalScore ?? 0,
+        detail: scoreData.detail ?? ''
+    };
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(payload).toString()
+        });
+        return { success: true };
+    } catch (err) {
+        console.error('Submit error:', err);
+        return { success: false, reason: "network_error", error: err.message };
+    }
+}
+
+// === AUTO-SAVE INPUT (USER-AWARE) ===
+function saveModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+        const id = el.id || el.name;
+        if (!id) return;
+        if (el.type === 'radio') {
+            if (el.checked) data['radio_' + el.name] = el.value;
+            return;
+        }
+        if (el.type === 'checkbox') {
+            const cbKey = 'cb_' + (el.id || el.name);
+            data[cbKey] = el.checked;
+            return;
+        }
+        data[id] = el.value;
+    });
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function restoreModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return false;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        let count = 0;
+        document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+            const id = el.id || el.name;
+            if (!id) return;
+            if (el.type === 'radio') {
+                const rk = 'radio_' + el.name;
+                if (data[rk] !== undefined && el.value === data[rk]) {
+                    el.checked = true;
+                    count++;
+                }
+                return;
+            }
+            if (el.type === 'checkbox') return;
+            if (data[id] !== undefined && data[id] !== '') {
+                el.value = data[id];
+                count++;
+            }
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            const cbKey = 'cb_' + (el.id || el.name);
+            if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
+        });
+        return count > 0;
+    } catch (e) { return false; }
+}
+
+// === HELPER UI ===
+function showToast(message, type = 'success') {
+    const colors = {
+        success: 'bg-emerald-600',
+        error: 'bg-rose-600',
+        info: 'bg-blue-600'
+    };
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+    }, 10);
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 2500);
+}
+
+// === INIT: Pasang auto-save listener di modul pages ===
+window.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const moduleId = body?.dataset?.module;
+    if (!moduleId) return;
+    
+    if (!requireLogin()) return;
+    
+    const restored = restoreModuleInputs(moduleId);
+    if (restored) {
+        setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target.matches('input, textarea, select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+});
+
+
+        function showModal(title, msg) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        function completeModule(scoreData) {
+            const moduleId = document.body.dataset.module;
+            const finalScore = scoreData || { totalScore: null, detail: 'Modul selesai tanpa kuis' };
+            
+            const allInputs = Array.from(document.querySelectorAll('textarea, input[type="text"], input[type="number"]'));
+            const filledCount = allInputs.filter(el => el.value.trim() !== '').length;
+            let badgeEarned = true;
+            if (filledCount < 4) {
+                badgeEarned = false;
+                showToast('⚠️ Modul selesai tanpa badge — jawaban kurang dari 4 field. Isi lebih lengkap untuk dapat medali!', 'info');
+            }
+            markModuleComplete(moduleId, finalScore, badgeEarned);
+            submitToSpreadsheet({
+                moduleId: moduleId.toUpperCase(),
+                moduleName: "Tetapan Kc & Kp",
+                pgScore: finalScore.pgScore || 0,
+                essayScore: finalScore.essayScore || 0,
+                totalScore: finalScore.totalScore || 0,
+                detail: finalScore.detail || ''
+            }).then(r => {
+                if (r.success) showToast('✓ Modul selesai & skor terkirim ke guru!', 'success');
+                else if (r.reason === 'not_configured') showToast('✓ Modul selesai (auto-submit belum dikonfigurasi)', 'success');
+                else showToast('✓ Modul selesai (lokal)', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1800);
+            });
+        }
+    </script>
+    <script>
+        // === KEGIATAN 2: CEK TABEL MRS ===
+        function cekTabelMRS() {
+            const parseVal = (id) => parseFloat(document.getElementById(id).value.replace(',', '.'));
+            
+            const inputs = {
+                rH2: { val: parseVal('rH2'), el: document.getElementById('rH2'), correct: -0.5 },
+                rI2: { val: parseVal('rI2'), el: document.getElementById('rI2'), correct: -0.5 },
+                rHI: { val: parseVal('rHI'), el: document.getElementById('rHI'), correct: 1.0 }, 
+                sH2: { val: parseVal('sH2'), el: document.getElementById('sH2'), correct: 0.5 },
+                sI2: { val: parseVal('sI2'), el: document.getElementById('sI2'), correct: 0.5 },
+                sHI: { val: parseVal('sHI'), el: document.getElementById('sHI'), correct: 1.0 }
+            };
+
+            let allCorrect = true;
+            let anyEmpty = false;
+
+            for (const key in inputs) {
+                const item = inputs[key];
+                item.el.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'bg-red-100', 'border-red-500', 'text-red-800');
+                
+                if (isNaN(item.val)) {
+                    anyEmpty = true;
+                    item.el.classList.add('border-red-500'); 
+                } else if (Math.abs(item.val - item.correct) < 0.01) { 
+                    item.el.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                } else {
+                    allCorrect = false;
+                    item.el.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+            }
+
+            const pesan = document.getElementById('pesanTabelMRS');
+            pesan.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700', 'bg-amber-100', 'text-amber-700');
+            
+            if (anyEmpty) {
+                pesan.classList.add('bg-amber-100', 'text-amber-700');
+                pesan.innerHTML = "<i class='fa-solid fa-circle-exclamation mr-1'></i> Masih ada kolom yang kosong atau tidak valid.";
+            } else if (allCorrect) {
+                pesan.classList.add('bg-green-100', 'text-green-700');
+                pesan.innerHTML = "<i class='fa-solid fa-check-circle mr-1'></i> Sempurna! Tabel MRS-mu sudah terisi dengan benar.";
+            } else {
+                pesan.classList.add('bg-red-100', 'text-red-700');
+                pesan.innerHTML = "<i class='fa-solid fa-times-circle mr-1'></i> Beberapa angka masih kurang tepat (Lihat kotak merah).";
+            }
+        }
+
+    </script>
+</body>
+</html>

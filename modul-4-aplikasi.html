@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4 — Aplikasi di Dunia Nyata</title>
+    <script>
+      MathJax = { tex: { inlineMath: [['$','$'],['\(','\)']], displayMath: [['$$','$$'],['\[','\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { chem: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',900:'#134e4a' } } } } };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        mjx-container { vertical-align: middle !important; line-height: 1 !important; padding: 0 0.05em !important; display: inline-block !important; color: #000 !important; font-weight: 600 !important; }
+        mjx-container[display="true"] { display: block !important; margin: 0.4em 0 !important; text-align: center; color: #000 !important; font-weight: 700 !important; }
+        mjx-container mjx-math mjx-mrow, mjx-container mjx-mi, mjx-container mjx-mn, mjx-container mjx-mo, mjx-container mjx-mtext { color: #000 !important; }
+        .math-line { line-height: 1.8 !important; }
+        .quiz-item, table, tr, thead, .keep-together { page-break-inside: avoid !important; break-inside: avoid !important; }
+        h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+        thead { display: table-header-group !important; }
+        @media print { body { background-color: white !important; color: #000 !important; } .no-print { display: none !important; } }
+    </style>
+</head>
+<body data-module="m4" class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-purple-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+                <i class="fa-solid fa-flask text-xl text-white/80"></i>
+                <div class="leading-tight">
+                    <p class="text-xs text-white/80">KimIero · Kesetimbangan Kimia</p>
+                    <p class="text-sm font-bold">Modul 4: Aplikasi di Dunia Nyata</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs sm:text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <button onclick="logout()" class="text-xs sm:text-sm bg-rose-500/30 hover:bg-rose-500/50 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1" title="Keluar dari akun">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-industry text-chem-500 mr-2"></i> KEGIATAN 4: Aplikasi di Dunia Nyata</h2>
+                </div>
+                <div class="p-6 md:p-8 space-y-8">
+                    
+                    <!-- Aplikasi Industri: Proses Haber-Bosch -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="mb-4">
+                            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-gears text-chem-600"></i> Studi Kasus: Proses Haber-Bosch (Sintesis Amonia)</h3>
+                        </div>
+
+                        <!-- Reaksi Info -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-xl text-center font-mono text-sm shadow-inner mb-4 math-line">
+                            $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)} \quad \Delta H = -92 \text{ kJ (Eksoterm)}$
+                        </div>
+
+                        <!-- Konteks Green Ammonia -->
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4 text-sm text-slate-700">
+                            <h4 class="font-bold text-emerald-800 mb-1 text-sm"><i class="fa-solid fa-leaf mr-1"></i> Konteks Keberlanjutan: "Green Ammonia"</h4>
+                            <p>Proses Haber-Bosch konvensional sangat boros energi — bertanggung jawab atas <strong>1-2% emisi $CO_2$ global</strong> karena memakai hidrogen dari bahan bakar fosil (gas alam). Saat ini peneliti mengembangkan <strong>green ammonia</strong>: hidrogen diperoleh dari elektrolisis air menggunakan energi terbarukan (surya/angin), sehingga jejak karbon pabrik pupuk bisa turun drastis. Tantangan masa depan: bagaimana membuat proses ini tetap ekonomis?</p>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 text-sm text-slate-700">
+                            <span class="font-bold text-amber-900"><i class="fa-solid fa-lightbulb mr-1"></i> Dilema Insinyur Pabrik:</span> 
+                            Siswa berperan sebagai insinyur pabrik pupuk. Tantangannya adalah memilih kondisi operasi pabrik untuk mendapatkan Amonia ($NH_3$) sebanyak mungkin, secepat mungkin, dan semurah mungkin.
+                        </div>
+
+                        <!-- Game "Atur Pabrik" -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 mb-6 shadow-sm no-print">
+                            <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-gamepad text-indigo-600"></i> Game Simulasi "Atur Pabrik"</h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                <!-- Pilihan Suhu -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase mb-2"><i class="fa-solid fa-temperature-high text-orange-500 mr-1"></i> 1. Suhu Operasi</label>
+                                        <select id="pabrikSuhu" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white font-medium text-slate-700 outline-none focus:ring-1 focus:ring-chem-500">
+                                            <option value="" disabled selected>-- Pilih Suhu --</option>
+                                            <option value="rendah">Rendah (100 C)</option>
+                                            <option value="kompromi">Kompromi (450 C)</option>
+                                            <option value="tinggi">Tinggi (1000 C)</option>
+                                        </select>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 mt-2 block">Pengaruh ke laju vs pergeseran</span>
+                                </div>
+                                
+                                <!-- Pilihan Tekanan -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase mb-2"><i class="fa-solid fa-gauge-high text-blue-500 mr-1"></i> 2. Tekanan Reaktor</label>
+                                        <select id="pabrikTekanan" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white font-medium text-slate-700 outline-none focus:ring-1 focus:ring-chem-500">
+                                            <option value="" disabled selected>-- Pilih Tekanan --</option>
+                                            <option value="rendah">Rendah (1 atm)</option>
+                                            <option value="sedang">Sedang (200 atm)</option>
+                                            <option value="ekstrem">Sangat Tinggi (1000 atm)</option>
+                                        </select>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 mt-2 block">Pengaruh ke jumlah mol gas</span>
+                                </div>
+
+                                <!-- Pilihan Katalis -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase mb-2"><i class="fa-solid fa-atom text-purple-500 mr-1"></i> 3. Penggunaan Katalis</label>
+                                        <select id="pabrikKatalis" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white font-medium text-slate-700 outline-none focus:ring-1 focus:ring-chem-500">
+                                            <option value="" disabled selected>-- Pilih Katalis --</option>
+                                            <option value="tanpa">Tidak Pakai Katalis</option>
+                                            <option value="pakai">Serbuk Besi (Fe + Al2O3)</option>
+                                        </select>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 mt-2 block">Mempercepat tercapainya setimbang</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button onclick="ujiPabrikHaber()" class="bg-chem-600 hover:bg-chem-700 text-white px-6 py-2.5 rounded-xl font-bold shadow-sm transition active:scale-95 text-sm">
+                                    <i class="fa-solid fa-play mr-2"></i> Jalankan Pabrik dan Evaluasi Pilihan
+                                </button>
+                                <div id="hasilPabrikBox" class="mt-4 p-4 rounded-xl text-sm font-semibold hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan Inkuiri Haber-Bosch -->
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-slate-800"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri Analisis Industri</h5>
+                            
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Mengapa suhu tidak dijadikan setinggi mungkin agar reaksi berlangsung sangat cepat?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Mengapa tekanan di pabrik diatur pada kisaran 150-200 atm, bukan dinaikkan sampai 1000 atm?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">3. Apakah fungsi katalis serbuk besi ($Fe + Al_2O_3$) dalam reaksi ini? Apakah katalis tersebut ikut menggeser letak kesetimbangan?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200">
+
+                    <!-- Aplikasi Biologis -->
+                    <div class="flex flex-col md:flex-row gap-6 items-start mb-6">
+                        <div class="flex-shrink-0 bg-rose-50 p-6 rounded-xl border border-rose-200 w-full md:w-1/3 flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-lungs text-6xl text-rose-400 mb-4"></i>
+                            <div class="text-center font-bold text-rose-800">Sistem Biologis Darah</div>
+                            <p class="text-xs text-center text-rose-600">Pengikatan Oksigen</p>
+                        </div>
+                        <div class="space-y-3 flex-grow">
+                            <h3 class="text-lg font-bold text-slate-800">2. Transportasi Oksigen oleh Hemoglobin</h3>
+                            <p class="text-slate-700 text-sm">Hemoglobin (Hb) dalam sel darah merah bertugas mengikat oksigen dari paru-paru, lalu melepaskannya ke jaringan yang butuh. Reaksinya:</p>
+                            <div class="bg-rose-100 text-rose-900 p-3 rounded-lg text-center font-mono text-sm font-bold border border-rose-300 shadow-sm">
+                                $Hb_{(aq)} + O_{2(aq)} \rightleftharpoons HbO_{2(aq)}$
+                            </div>
+                            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2 mt-2">
+                                <li><strong>Di Paru-paru:</strong> Konsentrasi gas $O_2$ tinggi. Sistem merespon dengan bergeser ke <strong>Kanan</strong>, sehingga Hb sukses mengikat $O_2$ membentuk $HbO_2$.</li>
+                                <li><strong>Di Jaringan Tubuh:</strong> Saat bekerja, jaringan menghabiskan $O_2$, sehingga konsentrasi $O_2$ turun tajam. Sistem bergeser ke <strong>Kiri</strong>, memaksa $HbO_2$ melepaskan oksigennya ke jaringan.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan Inkuiri Hemoglobin -->
+                    <div class="space-y-4 border-t border-slate-200 pt-6">
+                        <h5 class="font-bold text-slate-800"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri Biologis (Hemoglobin)</h5>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">1. Berdasarkan prinsip pergeseran kesetimbangan, apa yang terjadi pada jumlah oksihemoglobin ($HbO_2$) jika seseorang berada di daerah pegunungan yang tinggi di mana tekanan parsial oksigen ($O_2$) sangat rendah?</label>
+                            <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">2. Mengapa gejala penyakit kurang darah (anemia) atau kekurangan oksigen dapat dijelaskan menggunakan konsep Asas Le Chatelier?</label>
+                            <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Efek Gas Inert (Konsep HOTS) -->
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-rose-900 mb-2"><i class="fa-solid fa-fire-extinguisher text-rose-500 mr-2"></i> Konsep HOTS: Efek Gas Inert pada Kesetimbangan</h3>
+                        <p class="text-sm text-slate-700 mb-3">Gas inert (seperti $He$, $Ne$, $Ar$) tidak ikut bereaksi dalam kesetimbangan. Tapi penambahannya bisa memengaruhi sistem — tergantung <strong>kondisi wadahnya</strong>:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">A. Volume Konstan (Wadah Tertutup Kaku)</h5>
+                                <p class="text-xs text-slate-700 mb-2">Jika gas inert ditambah ke wadah yang <strong>volume-nya tidak bisa berubah</strong>:</p>
+                                <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
+                                    <li>Tekanan total naik, tapi <strong>tekanan parsial</strong> masing-masing gas reaktan/produk tetap sama (konsentrasi tidak berubah).</li>
+                                    <li><strong>Kesetimbangan tidak bergeser.</strong></li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">B. Tekanan Konstan (Wadah dengan Piston)</h5>
+                                <p class="text-xs text-slate-700 mb-2">Jika gas inert ditambah ke wadah yang <strong>tekanannya dijaga konstan</strong> (piston bisa bergerak):</p>
+                                <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
+                                    <li>Piston terdorong keluar, <strong>volume total membesar</strong>.</li>
+                                    <li>Konsentrasi reaktan dan produk menurun, efeknya sama seperti kompresi terbalik.</li>
+                                    <li>Kesetimbangan bergeser ke sisi dengan <strong>mol gas lebih banyak</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-slate-200 mt-3">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-clipboard-question text-chem-500 mr-1"></i> Coba pikirkan:</label>
+                            <p class="text-sm text-slate-700 mb-2">Pada reaksi $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$ di wadah tertutup kaku (volume konstan), ditambahkan gas argon ($Ar$). Apakah produksi amonia ($NH_3$) bertambah, berkurang, atau tetap? Mengapa?</p>
+                            <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Glosarium / Ringkasan Konsep -->
+                    <div class="bg-chem-50 border border-chem-200 rounded-2xl p-6 shadow-sm">
+                        <h3 class="text-xl font-bold text-chem-900 mb-4"><i class="fa-solid fa-book mr-2"></i> Glosarium dan Ringkasan Konsep</h3>
+                        <p class="text-sm text-slate-700 mb-4">Sebelum melanjutkan ke evaluasi, pastikan kamu menguasai istilah dan konsep kunci berikut:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Reaksi Reversibel</h4>
+                                <p class="text-xs text-slate-600">Reaksi yang dapat berlangsung dua arah (maju dan balik), ditandai dengan tanda $\rightleftharpoons$.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Kesetimbangan Dinamis</h4>
+                                <p class="text-xs text-slate-600">Keadaan saat $v_{maju} = v_{balik}$, konsentrasi zat-zat tetap, tapi reaksi tidak berhenti.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Tetapan $K_c$</h4>
+                                <p class="text-xs text-slate-600">Tetapan kesetimbangan berbasis konsentrasi molar. Berlaku untuk gas dan larutan.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Tetapan $K_p$</h4>
+                                <p class="text-xs text-slate-600">Tetapan kesetimbangan berbasis tekanan parsial. Hanya untuk gas.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">$Q_c$ (Reaction Quotient)</h4>
+                                <p class="text-xs text-slate-600">Nilai hasil bagi pada kondisi <em>seketika</em> (belum tentu setimbang). $Q_c < K_c$ → geser kanan, $Q_c > K_c$ → geser kiri.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Tabel MRS</h4>
+                                <p class="text-xs text-slate-600">Mula-mula, Reaksi, Setimbang — metode untuk menghitung konsentrasi setimbang.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Asas Le Chatelier</h4>
+                                <p class="text-xs text-slate-600">Jika sistem setimbang diganggu, sistem akan bergeser untuk mengurangi pengaruh gangguan tersebut.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">Katalis</h4>
+                                <p class="text-xs text-slate-600">Zat yang mempercepat tercapainya setimbang dengan menurunkan $E_a$, tanpa mengubah $K_c$ atau posisi kesetimbangan.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">$\Delta n$</h4>
+                                <p class="text-xs text-slate-600">Selisih total koefisien mol gas produk dengan reaktan. Dipakai di hubungan $K_p = K_c(RT)^{\Delta n}$.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-chem-700 text-sm">$\Delta H$ (Entalpi)</h4>
+                                <p class="text-xs text-slate-600">Perubahan panas reaksi. $\Delta H > 0$ endoterm, $\Delta H < 0$ eksoterm.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan 5 poin -->
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Ringkasan 5 Poin Utama:</h4>
+                            <ol class="list-decimal pl-5 text-xs text-slate-700 space-y-1.5">
+                                <li>Kesetimbangan dinamis berarti <strong>reaksi tetap berjalan</strong>, hanya saja laju maju = laju balik sehingga konsentrasi stabil.</li>
+                                <li>$K_c$ dan $K_p$ hanya bergantung pada <strong>suhu</strong>. Perubahan konsentrasi, tekanan, atau katalis tidak mengubah nilai $K$.</li>
+                                <li>Penambahan konsentrasi reaktan → geser ke kanan; penambahan produk → geser ke kiri.</li>
+                                <li>Kenaikan suhu: geser ke arah <strong>endoterm</strong>; penurunan suhu: geser ke arah <strong>eksoterm</strong>.</li>
+                                <li>Tekanan naik → geser ke sisi dengan <strong>mol gas lebih sedikit</strong>; katalis → <strong>tidak geser</strong>, hanya mempercepat.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <a href="index.html" class="text-sm text-slate-600 hover:text-slate-800 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button id="btnComplete" onclick="completeModule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition active:scale-95 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesai dan Kembali
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2"></h3>
+            <p id="modalMsg" class="text-slate-600 text-sm mb-6 whitespace-pre-line"></p>
+            <button onclick="closeModal()" class="w-full bg-chem-600 text-white py-2 rounded-lg font-semibold hover:bg-chem-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+/* ============================================================
+ * shared.js — KimIero Mini-LMS
+ * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
+ * Dipakai oleh: index.html + 5 modul HTML
+ * ============================================================ */
+
+// === KONFIGURASI ===
+const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
+
+const MODULES = [
+    { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
+    { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
+    { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
+    { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
+    { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
+];
+
+// === AUTH ===
+const STORAGE_USER_KEY = 'kimiero_user';
+
+function login(nama, kelas, absen, nis) {
+    const user = {
+        nama: nama.trim(),
+        kelas: kelas.trim(),
+        absen: absen.trim(),
+        nis: nis.trim(),
+        loginAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    return user;
+}
+
+function logout() {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    window.location.href = 'index.html';
+}
+
+function getCurrentUser() {
+    try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function requireLogin() {
+    if (!isLoggedIn()) {
+        alert('Kamu harus login dulu untuk mengakses modul.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
+
+// === PROGRESS TRACKING (USER-AWARE) ===
+// Key sekarang include NIS user supaya progress tidak bocor antar akun
+const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
+const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
+
+function getProgressKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getInputKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getModuleProgress(moduleId) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isModuleCompleted(moduleId) {
+    const p = getModuleProgress(moduleId);
+    return p && p.completed === true;
+}
+
+function isModuleUnlocked(moduleId) {
+    if (moduleId === 'm1') return true;
+    const idx = MODULES.findIndex(m => m.id === moduleId);
+    if (idx <= 0) return true;
+    const prevModule = MODULES[idx - 1];
+    return isModuleCompleted(prevModule.id);
+}
+
+function markModuleComplete(moduleId, scoreData, badgeEarned) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    const progress = {
+        completed: true,
+        score: scoreData?.totalScore ?? null,
+        pgScore: scoreData?.pgScore ?? null,
+        essayScore: scoreData?.essayScore ?? null,
+        detail: scoreData?.detail ?? '',
+                badgeEarned: badgeEarned !== false,
+        completedAt: new Date().toISOString()
+    };
+    localStorage.setItem(key, JSON.stringify(progress));
+    return progress;
+}
+
+        function isModuleBadgeEarned(moduleId) {
+            const p = getModuleProgress(moduleId);
+            return p && p.badgeEarned === true;
+        }
+
+function getOverallProgress() {
+    const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
+    return {
+        completed: completed,
+        total: MODULES.length,
+        percentage: Math.round(completed / MODULES.length * 100)
+    };
+}
+
+// === AUTO-SUBMIT KE SPREADSHEET ===
+async function submitToSpreadsheet(scoreData) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+        return { success: false, reason: "not_configured" };
+    }
+    const user = getCurrentUser();
+    if (!user) {
+        return { success: false, reason: "not_logged_in" };
+    }
+    const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama: user.nama,
+        kelas: user.kelas,
+        absen: user.absen,
+        nis: user.nis,
+        modul: scoreData.moduleId,
+        modulNama: scoreData.moduleName,
+        skorPG: scoreData.pgScore ?? 0,
+        skorEssay: scoreData.essayScore ?? 0,
+        skorTotal: scoreData.totalScore ?? 0,
+        detail: scoreData.detail ?? ''
+    };
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(payload).toString()
+        });
+        return { success: true };
+    } catch (err) {
+        console.error('Submit error:', err);
+        return { success: false, reason: "network_error", error: err.message };
+    }
+}
+
+// === AUTO-SAVE INPUT (USER-AWARE) ===
+function saveModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+        const id = el.id || el.name;
+        if (!id) return;
+        if (el.type === 'radio') {
+            if (el.checked) data['radio_' + el.name] = el.value;
+            return;
+        }
+        if (el.type === 'checkbox') {
+            const cbKey = 'cb_' + (el.id || el.name);
+            data[cbKey] = el.checked;
+            return;
+        }
+        data[id] = el.value;
+    });
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function restoreModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return false;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        let count = 0;
+        document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+            const id = el.id || el.name;
+            if (!id) return;
+            if (el.type === 'radio') {
+                const rk = 'radio_' + el.name;
+                if (data[rk] !== undefined && el.value === data[rk]) {
+                    el.checked = true;
+                    count++;
+                }
+                return;
+            }
+            if (el.type === 'checkbox') return;
+            if (data[id] !== undefined && data[id] !== '') {
+                el.value = data[id];
+                count++;
+            }
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            const cbKey = 'cb_' + (el.id || el.name);
+            if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
+        });
+        return count > 0;
+    } catch (e) { return false; }
+}
+
+// === HELPER UI ===
+function showToast(message, type = 'success') {
+    const colors = {
+        success: 'bg-emerald-600',
+        error: 'bg-rose-600',
+        info: 'bg-blue-600'
+    };
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+    }, 10);
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 2500);
+}
+
+// === INIT: Pasang auto-save listener di modul pages ===
+window.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const moduleId = body?.dataset?.module;
+    if (!moduleId) return;
+    
+    if (!requireLogin()) return;
+    
+    const restored = restoreModuleInputs(moduleId);
+    if (restored) {
+        setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target.matches('input, textarea, select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+});
+
+
+        function showModal(title, msg) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        function completeModule(scoreData) {
+            const moduleId = document.body.dataset.module;
+            const finalScore = scoreData || { totalScore: null, detail: 'Modul selesai tanpa kuis' };
+            
+            const allInputs = Array.from(document.querySelectorAll('textarea, input[type="text"], input[type="number"]'));
+            const filledCount = allInputs.filter(el => el.value.trim() !== '').length;
+            let badgeEarned = true;
+            if (filledCount < 3) {
+                badgeEarned = false;
+                showToast('⚠️ Modul selesai tanpa badge — jawaban kurang dari 3 field. Isi lebih lengkap untuk dapat medali!', 'info');
+            }
+            markModuleComplete(moduleId, finalScore, badgeEarned);
+            submitToSpreadsheet({
+                moduleId: moduleId.toUpperCase(),
+                moduleName: "Aplikasi di Dunia Nyata",
+                pgScore: finalScore.pgScore || 0,
+                essayScore: finalScore.essayScore || 0,
+                totalScore: finalScore.totalScore || 0,
+                detail: finalScore.detail || ''
+            }).then(r => {
+                if (r.success) showToast('✓ Modul selesai & skor terkirim ke guru!', 'success');
+                else if (r.reason === 'not_configured') showToast('✓ Modul selesai (auto-submit belum dikonfigurasi)', 'success');
+                else showToast('✓ Modul selesai (lokal)', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1800);
+            });
+        }
+    </script>
+    <script>
+        // === SIMULASI 4: GAME PABRIK HABER-BOSCH ===
+        function ujiPabrikHaber() {
+            const suhu = document.getElementById('pabrikSuhu').value;
+            const tekanan = document.getElementById('pabrikTekanan').value;
+            const katalis = document.getElementById('pabrikKatalis').value;
+            const box = document.getElementById('hasilPabrikBox');
+            
+            box.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-amber-100', 'text-amber-800', 'bg-green-100', 'text-green-800');
+            
+            if (!suhu || !tekanan || !katalis) {
+                box.classList.add('bg-amber-100', 'text-amber-800');
+                box.innerHTML = "<i class='fa-solid fa-triangle-exclamation mr-1'></i> Harap pilih ketiga parameter operasi pabrik!";
+                return;
+            }
+            
+            if (suhu === 'rendah' && katalis === 'tanpa') {
+                box.classList.add('bg-red-100', 'text-red-800');
+                box.innerHTML = "<strong>Gagal!</strong> Produksi amonia sangat sedikit dan laju reaksi terlalu lambat.";
+            } else if (tekanan === 'ekstrem') {
+                box.classList.add('bg-amber-100', 'text-amber-800');
+                box.innerHTML = "<strong>Peringatan!</strong> Amonia banyak, tapi biaya tangki 1000 atm sangat mahal dan berisiko meledak!";
+            } else if (suhu === 'kompromi' && tekanan === 'sedang' && katalis === 'pakai') {
+                box.classList.add('bg-green-100', 'text-green-800');
+                box.innerHTML = "<strong>Sempurna!</strong> Suhu kompromi, tekanan aman, dan dibantu katalis. Hasil optimal!";
+            } else {
+                box.classList.add('bg-amber-100', 'text-amber-800');
+                box.innerHTML = "<strong>Operasi Jalan:</strong> Namun perhatikan kembali kombinasi efisiensi suhu dan tekanannya.";
+            }
+        }
+
+    </script>
+</body>
+</html>

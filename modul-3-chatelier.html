@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3 — Asas Le Chatelier</title>
+    <script>
+      MathJax = { tex: { inlineMath: [['$','$'],['\(','\)']], displayMath: [['$$','$$'],['\[','\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { chem: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',900:'#134e4a' } } } } };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        mjx-container { vertical-align: middle !important; line-height: 1 !important; padding: 0 0.05em !important; display: inline-block !important; color: #000 !important; font-weight: 600 !important; }
+        mjx-container[display="true"] { display: block !important; margin: 0.4em 0 !important; text-align: center; color: #000 !important; font-weight: 700 !important; }
+        mjx-container mjx-math mjx-mrow, mjx-container mjx-mi, mjx-container mjx-mn, mjx-container mjx-mo, mjx-container mjx-mtext { color: #000 !important; }
+        .math-line { line-height: 1.8 !important; }
+        .quiz-item, table, tr, thead, .keep-together { page-break-inside: avoid !important; break-inside: avoid !important; }
+        h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+        thead { display: table-header-group !important; }
+        @media print { body { background-color: white !important; color: #000 !important; } .no-print { display: none !important; } }
+    </style>
+</head>
+<body data-module="m3" class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-orange-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+                <i class="fa-solid fa-flask text-xl text-white/80"></i>
+                <div class="leading-tight">
+                    <p class="text-xs text-white/80">KimIero · Kesetimbangan Kimia</p>
+                    <p class="text-sm font-bold">Modul 3: Asas Le Chatelier</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs sm:text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <button onclick="logout()" class="text-xs sm:text-sm bg-rose-500/30 hover:bg-rose-500/50 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1" title="Keluar dari akun">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-scale-balanced text-chem-500 mr-2"></i> KEGIATAN 3: Asas Le Chatelier (Simulator Faktor)</h2>
+                </div>
+                <div class="p-6 md:p-8 space-y-8">
+                    
+                    <!-- FENOMENA -->
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-sky-900 mb-2"><i class="fa-solid fa-bottle-water text-sky-500 mr-2"></i> Fenomena: Minuman Bersoda dan Gelembung $CO_2$</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Pernahkah kamu membuka botol soda baru? Saat tutup dibuka, ada <strong>"letupan"</strong> — gelembung gas $CO_2$ naik ke permukaan dengan cepat. Tapi kalau botol dibiarkan terbuka beberapa jam, minuman menjadi <strong>"flat"</strong> — tidak ada gelembung lagi, rasanya hambar. Mengapa?
+                        </p>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Di dalam botol tertutup, terjadi kesetimbangan: $CO_2$ terlarut dalam air ⇌ $CO_2$ gas. Tekanan tinggi di botol tertutup mendorong $CO_2$ tetap terlarut. Saat tutup dibuka, <strong>tekanan turun drastis</strong> → kesetimbangan bergeser → $CO_2$ keluar sebagai gelembung. Inilah contoh nyata bagaimana <strong>perubahan tekanan menggeser kesetimbangan</strong>.
+                        </p>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Pertanyaan pemantik: <em>"Selain tekanan, faktor apa lagi yang kamu pikir bisa menggeser kesetimbangan suatu reaksi? Apa yang akan terjadi pada warna, suhu, atau jumlah zat jika kesetimbangan diganggu?"</em>
+                        </p>
+                        <!-- SVG botol soda tertutup vs terbuka -->
+                        <div class="bg-white rounded-lg p-3 border border-sky-100 flex justify-center">
+                            <svg viewBox="0 0 400 130" class="w-full h-auto max-w-lg" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Botol tertutup (kiri) -->
+                                <g>
+                                    <!-- Tutup -->
+                                    <rect x="55" y="15" width="30" height="10" fill="#475569" rx="2"/>
+                                    <!-- Leher botol -->
+                                    <rect x="58" y="25" width="24" height="10" fill="#94a3b8"/>
+                                    <!-- Body botol -->
+                                    <path d="M 50 35 Q 50 40 60 50 L 60 100 Q 60 110 70 110 L 90 110 Q 100 110 100 100 L 100 50 Q 110 40 110 35 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                                    <!-- Cairan (soda) -->
+                                    <path d="M 62 60 L 62 100 Q 62 108 70 108 L 90 108 Q 98 108 98 100 L 98 60 Z" fill="#7dd3fc" opacity="0.8"/>
+                                    <!-- Gelembung kecil dalam botol tertutup (sedikit, terlarut) -->
+                                    <circle cx="75" cy="80" r="2" fill="#ffffff" opacity="0.6"/>
+                                    <circle cx="85" cy="95" r="1.5" fill="#ffffff" opacity="0.6"/>
+                                    <circle cx="78" cy="100" r="1.5" fill="#ffffff" opacity="0.6"/>
+                                    <!-- Label CO2 terlarut -->
+                                    <text x="80" y="50" font-size="9" fill="#0284c7" text-anchor="middle" font-weight="bold">CO₂ terlarut</text>
+                                    <!-- Tekanan tinggi -->
+                                    <text x="80" y="125" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold">Tekanan TINGGI</text>
+                                    <text x="80" y="8" font-size="10" fill="#0f172a" text-anchor="middle" font-weight="bold">Tertutup</text>
+                                </g>
+                                <!-- Panah transisi -->
+                                <g>
+                                    <path d="M 130 65 L 170 65" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr-soda)"/>
+                                    <text x="150" y="55" font-size="9" fill="#475569" text-anchor="middle">buka</text>
+                                    <text x="150" y="80" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold">P ↓</text>
+                                    <defs>
+                                        <marker id="arr-soda" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                                            <path d="M 0 0 L 8 4 L 0 8 Z" fill="#475569"/>
+                                        </marker>
+                                    </defs>
+                                </g>
+                                <!-- Botol terbuka (kanan) -->
+                                <g>
+                                    <!-- Leher botol (tanpa tutup) -->
+                                    <rect x="208" y="25" width="24" height="10" fill="#94a3b8"/>
+                                    <!-- Body botol -->
+                                    <path d="M 200 35 Q 200 40 210 50 L 210 100 Q 210 110 220 110 L 240 110 Q 250 110 250 100 L 250 50 Q 260 40 260 35 Z" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2"/>
+                                    <!-- Cairan (soda flat - lebih pucat) -->
+                                    <path d="M 212 60 L 212 100 Q 212 108 220 108 L 240 108 Q 248 108 248 100 L 248 60 Z" fill="#bae6fd" opacity="0.5"/>
+                                    <!-- Gelembung naik ke atas banyak -->
+                                    <circle cx="220" cy="90" r="3" fill="#ffffff" opacity="0.9" stroke="#0284c7" stroke-width="0.5"/>
+                                    <circle cx="232" cy="75" r="4" fill="#ffffff" opacity="0.9" stroke="#0284c7" stroke-width="0.5"/>
+                                    <circle cx="225" cy="55" r="3.5" fill="#ffffff" opacity="0.9" stroke="#0284c7" stroke-width="0.5"/>
+                                    <circle cx="240" cy="40" r="5" fill="#ffffff" opacity="0.9" stroke="#0284c7" stroke-width="0.5"/>
+                                    <circle cx="218" cy="30" r="4" fill="#ffffff" opacity="0.9" stroke="#0284c7" stroke-width="0.5"/>
+                                    <!-- Awan CO2 keluar -->
+                                    <ellipse cx="245" cy="20" rx="15" ry="6" fill="#cbd5e1" opacity="0.6"/>
+                                    <text x="280" y="22" font-size="9" fill="#dc2626" font-weight="bold">CO₂ lepas</text>
+                                    <!-- Label -->
+                                    <text x="225" y="125" font-size="9" fill="#16a34a" text-anchor="middle" font-weight="bold">Tekanan RENDAH</text>
+                                    <text x="225" y="8" font-size="10" fill="#0f172a" text-anchor="middle" font-weight="bold">Terbuka</text>
+                                </g>
+                                <!-- Caption -->
+                                <text x="200" y="125" font-size="9" fill="#475569" text-anchor="middle" font-style="italic"></text>
+                                <!-- Kesimpulan visual -->
+                                <text x="330" y="65" font-size="10" fill="#0f172a" text-anchor="middle" font-weight="bold">Geser</text>
+                                <text x="330" y="78" font-size="10" fill="#0f172a" text-anchor="middle" font-weight="bold">kesetimbangan</text>
+                                <text x="330" y="91" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold">→ CO₂ keluar</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- PREDIKSI -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-base font-bold text-amber-900 mb-2"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> Prediksi</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Sebelum kamu menjalankan ketiga percobaan virtual di bawah (perubahan konsentrasi, suhu, dan tekanan), tuliskan dulu prediksimu:
+                        </p>
+                        <label class="block text-xs font-semibold text-amber-800 mb-1">Jika sistem setimbang diganggu (ditambah zat / dipanaskan / ditekan), menurutmu apa yang akan dilakukan sistem?</label>
+                        <textarea class="w-full p-3 border border-amber-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-400 outline-none transition resize-none" rows="3" placeholder="Contoh: Saya pikir kalau ditambah reaktan, sistem akan... Kalau dipanaskan, mungkin... Kalau ditekan, saya tidak yakin..."></textarea>
+                    </div>
+
+                    <!-- SIMULASI -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-gamepad text-indigo-500 mr-2"></i> Simulator Interaktif "Geser Kesetimbangan"</h3>
+                    </div>
+
+                    <!-- Percobaan Virtual 1: Perubahan Konsentrasi (reaksi Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺) -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 shadow-sm">
+                        <h4 class="font-bold text-blue-900 mb-2 text-lg">Percobaan Virtual 1: Perubahan Konsentrasi</h4>
+                        <p class="text-sm text-slate-700 mb-3">Reaksi klasik yang sering dipakai di laboratorium untuk mengamati pergeseran kesetimbangan akibat perubahan konsentrasi adalah reaksi ion besi(III) dengan tioisianat:</p>
+                        <div class="bg-white border border-slate-200 p-4 rounded-lg text-center font-mono text-sm shadow-inner mb-4 overflow-x-auto math-line">
+                            $Fe^{3+}_{(aq)} + SCN^{-}_{(aq)} \rightleftharpoons FeSCN^{2+}_{(aq)}$
+                            <div class="font-sans text-xs text-slate-500 italic mt-2">
+                                [kuning pucat] &nbsp; + &nbsp; [tidak berwarna] &nbsp; ⇌ &nbsp; [merah darah]
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 text-xs text-amber-900">
+                            <strong><i class="fa-solid fa-lightbulb mr-1"></i>Kunci Konsep:</strong> Warna merah pekat menunjukkan banyaknya ion $FeSCN^{2+}$ (produk). Saat kita menambah salah satu reaktan, sistem akan bereaksi dengan membentuk lebih banyak produk — warna merah akan menggelap.
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-6 bg-white p-6 rounded-xl border border-blue-100 no-print">
+                            <!-- Visual -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-36 border-4 border-slate-300 border-t-0 rounded-b-3xl relative overflow-hidden bg-slate-50 shadow-inner">
+                                    <!-- Liquid (warna merah FeSCN²⁺) -->
+                                    <div id="tabungKonsentrasi" class="absolute bottom-0 w-full h-3/4 bg-rose-300 transition-colors duration-1000"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-r from-white/40 to-transparent pointer-events-none w-1/3"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 mt-2">Tabung Reaksi</span>
+                            </div>
+                            <!-- Kontrol -->
+                            <div class="flex flex-col items-center gap-3 w-full max-w-xs text-center">
+                                <p class="text-sm text-slate-600 mb-2">Larutan awal: <span class="font-semibold text-rose-500">merah pucat</span> (kesetimbangan awal).</p>
+                                <button onclick="tambahReaktan()" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold shadow-sm transition active:scale-95 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-flask"></i> Tambahkan $SCN^{-}$ (reaktan)</button>
+                                <button onclick="resetKonsentrasi()" class="text-sm text-slate-500 hover:text-slate-700 underline"><i class="fa-solid fa-rotate-left mr-1"></i>Reset Simulasi</button>
+                                <p id="statusKonsentrasi" class="text-sm font-semibold text-blue-800 mt-2 opacity-0 transition-opacity duration-500 bg-blue-100 p-2 rounded-lg w-full">Visual: Larutan menjadi merah pekat — sistem bergeser ke kanan.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm mt-4">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2"><i class="fa-solid fa-pen-nib text-blue-500 mr-2"></i>Pertanyaan Inkuiri:</label>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">a. Ke arah mana (kiri/reaktan atau kanan/produk) kesetimbangan bergeser saat $SCN^{-}$ ditambahkan? Mengapa?</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">b. Jika yang ditambahkan adalah ion $Fe^{3+}$ (bukan $SCN^{-}$), apakah warna larutan juga akan menggelap? Jelaskan!</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">c. Bagaimana cara kamu mengurangi konsentrasi $Fe^{3+}$ tanpa menambah zat baru? (Petunjuk: pikirkan zat yang bisa mengikat $Fe^{3+}$, mis. $PO_4^{3-}$)</label>
+                                    <textarea class="w-full p-2.5 border border-slate-300 rounded text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Percobaan Virtual 2: Perubahan Suhu -->
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-5 shadow-sm">
+                        <h4 class="font-bold text-orange-900 mb-2 text-lg">Percobaan Virtual 2: Perubahan Suhu</h4>
+                        <p class="text-sm text-slate-700 mb-3">Perhatikan reaksi endoterm berikut:</p>
+                        <div class="bg-white border border-slate-200 p-4 rounded-lg text-center font-mono text-sm shadow-inner mb-4 overflow-x-auto math-line">
+                            $N_2O_{4(g)} \rightleftharpoons 2NO_{2(g)} \quad \Delta H > 0$
+                        </div>
+                        <!-- Anotasi warna per komponen -->
+                        <div class="flex flex-col md:flex-row justify-center gap-2 md:gap-6 mb-6 text-xs">
+                            <span class="bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300">
+                                <span class="font-mono font-bold text-slate-700">$N_2O_4$</span>
+                                <span class="text-slate-500 italic ml-1">— tidak berwarna</span>
+                            </span>
+                            <span class="bg-orange-100 px-3 py-1.5 rounded-full border border-orange-300">
+                                <span class="font-mono font-bold text-orange-800">$NO_2$</span>
+                                <span class="text-orange-700 italic ml-1">— gas, cokelat</span>
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-6 bg-white p-6 rounded-xl border border-orange-100 no-print">
+                            <!-- Visual Tabung Gas -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-36 border-4 border-slate-300 border-t-0 rounded-b-3xl rounded-t-lg relative overflow-hidden bg-slate-50 shadow-inner flex flex-col justify-end">
+                                    <!-- sumbat -->
+                                    <div class="absolute top-0 w-full h-4 bg-slate-800 rounded-t-sm z-10"></div>
+                                    <!-- Gas content -->
+                                    <div id="tabungGas" class="absolute inset-0 bg-orange-900 opacity-0 transition-opacity duration-300 mt-4 rounded-b-2xl"></div>
+                                    <!-- Api / Panas indicator -->
+                                    <div id="efekPanas" class="absolute inset-0 shadow-[inset_0_0_0px_rgba(239,68,68,0)] transition-all duration-300 rounded-b-2xl pointer-events-none"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 mt-2">Tabung Gas Tertutup</span>
+                            </div>
+                            
+                            <!-- Slider Kontrol -->
+                            <div class="w-full max-w-xs flex flex-col items-center bg-orange-50 p-5 rounded-xl border border-orange-200">
+                                <label class="text-sm font-bold text-slate-800 mb-4"><i class="fa-solid fa-temperature-three-quarters text-orange-600 mr-2"></i>Geser Slider Suhu:</label>
+                                <input type="range" id="sliderSuhu" min="0" max="100" value="0" oninput="ubahSuhu(this.value)" class="w-full accent-orange-600 cursor-pointer">
+                                <div class="w-full flex justify-between text-xs font-bold text-slate-600 mt-3">
+                                    <span class="text-cyan-600"><i class="fa-solid fa-snowflake mr-1"></i>Rendah</span>
+                                    <span class="text-red-600">Tinggi (Dipanaskan)<i class="fa-solid fa-fire ml-1"></i></span>
+                                </div>
+                                <div id="statusSuhu" class="text-xs font-semibold text-slate-700 mt-4 text-center h-10 flex items-center justify-center">Visual: Gas tidak berwarna.</div>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan Inkuiri Percobaan 2 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mt-4 space-y-6">
+                            <h5 class="font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri</h5>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Mengapa warna gas berubah menjadi semakin cokelat pekat saat dipanaskan?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Analisis: Pada reaksi endoterm, kenaikan suhu akan menyebabkan sistem bereaksi ke arah...</label>
+                                <select class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition cursor-pointer font-semibold text-slate-700">
+                                    <option value="" disabled selected>-- Pilih Arah --</option>
+                                    <option value="eksoterm">a) Eksoterm</option>
+                                    <option value="endoterm">b) Endoterm</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">3. Tuliskan kesimpulanmu tentang pengaruh suhu terhadap pergeseran kesetimbangan!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan kesimpulanmu di sini..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Percobaan Virtual 3: Perubahan Tekanan -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 shadow-sm">
+                        <h4 class="font-bold text-emerald-900 mb-2 text-lg">Percobaan Virtual 3: Perubahan Tekanan</h4>
+                        <p class="text-sm text-slate-700 mb-3">Perhatikan kembali reaksi dinitrogen tetroksida. Kali ini kita akan mengamati efek <strong>perubahan tekanan</strong> pada sistem kesetimbangan gas (1 mol reaktan $\rightleftharpoons$ 2 mol produk):</p>
+                        <div class="bg-white border border-slate-200 p-4 rounded-lg text-center font-mono text-sm shadow-inner mb-4 overflow-x-auto math-line">
+                            $N_2O_{4(g)} \rightleftharpoons 2NO_{2(g)}$ <br>
+                            <span class="text-slate-500 font-sans text-xs italic mt-1 inline-block">[tidak berwarna] &nbsp; ⇌ &nbsp; [cokelat]</span>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 text-xs text-amber-900">
+                            <strong><i class="fa-solid fa-circle-info mr-1"></i>Kunci Konsep:</strong> Pada sistem gas, penambahan tekanan (kompresi volume) akan menggeser kesetimbangan ke sisi dengan <strong>jumlah mol gas lebih sedikit</strong>. Sebaliknya, penurunan tekanan (ekspansi volume) menggeser ke sisi dengan <strong>jumlah mol gas lebih banyak</strong>.
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-6 bg-white p-6 rounded-xl border border-emerald-100 no-print">
+                            <!-- Visual Silinder Gas (Piston) -->
+                            <div class="flex flex-col items-center">
+                                <div class="relative w-28 h-44 border-4 border-slate-400 rounded-b-xl rounded-t-md overflow-hidden bg-slate-50 shadow-inner">
+                                    <!-- Skala -->
+                                    <div class="absolute left-1 top-2 bottom-2 w-px bg-slate-300"></div>
+                                    <div class="absolute left-1 top-2 w-2 h-px bg-slate-300"></div>
+                                    <div class="absolute left-1 top-1/2 w-2 h-px bg-slate-300"></div>
+                                    <div class="absolute left-1 bottom-2 w-2 h-px bg-slate-300"></div>
+                                    <!-- Gas volume (warna dan tinggi berubah) -->
+                                    <div id="gasTekanan" class="absolute bottom-0 left-0 right-0 bg-amber-700 transition-all duration-700 ease-out" style="height: 60%; opacity: 0.55;"></div>
+                                    <!-- Piston plunger (penekan) -->
+                                    <div id="pistonPlunger" class="absolute left-0 right-0 h-4 bg-slate-700 border-y-2 border-slate-900 shadow-md transition-all duration-700 ease-out" style="top: 40%;">
+                                        <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-2 bg-slate-700 rounded-r"></div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 mt-2">Silinder Gas (Piston)</span>
+                                <span id="volumeLabel" class="text-xs text-slate-400 mt-0.5">Volume: 1.0 L</span>
+                            </div>
+                            
+                            <!-- Slider Kontrol -->
+                            <div class="w-full max-w-xs flex flex-col items-center bg-emerald-50 p-5 rounded-xl border border-emerald-200">
+                                <label class="text-sm font-bold text-slate-800 mb-4"><i class="fa-solid fa-gauge-high text-emerald-600 mr-2"></i>Geser Slider Tekanan:</label>
+                                <input type="range" id="sliderTekanan" min="0" max="100" value="50" oninput="ubahTekanan(this.value)" class="w-full accent-emerald-600 cursor-pointer">
+                                <div class="w-full flex justify-between text-xs font-bold text-slate-600 mt-3">
+                                    <span class="text-cyan-600"><i class="fa-solid fa-arrows-left-right-to-line mr-1"></i>Rendah (Volume Besar)</span>
+                                    <span class="text-red-600">Tinggi (Terjerap)<i class="fa-solid fa-compress ml-1"></i></span>
+                                </div>
+                                <div id="statusTekanan" class="text-xs font-semibold text-slate-700 mt-4 text-center h-12 flex items-center justify-center px-2 bg-emerald-50 rounded">Visual: Tekanan Normal — gas cokelat sedang.</div>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan Inkuiri Percobaan 3 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mt-4 space-y-6">
+                            <h5 class="font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri</h5>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Saat tekanan dinaikkan (piston didorong masuk), warna gas berubah menjadi semakin <em>tidak berwarna</em>. Jelaskan dengan asas Le Chatelier, ke arah mana kesetimbangan bergeser!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Pada reaksi <span class="font-mono">$N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$</span> (Haber-Bosch), jika tekanan diperbesar, ke arah mana kesetimbangan bergeser? Mengapa?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">3. Mengapa perubahan tekanan hanya memengaruhi kesetimbangan yang melibatkan <strong>gas</strong>, dan tidak berlaku untuk sistem yang hanya melibatkan zat padat/cair murni?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Percobaan Virtual 4: Konsep Katalis (Khusus Penjelasan) -->
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-5 shadow-sm">
+                        <h4 class="font-bold text-purple-900 mb-2 text-lg"><i class="fa-solid fa-atom text-purple-600 mr-2"></i> Konsep Katalis dan Posisi Kesetimbangan</h4>
+                        <p class="text-sm text-slate-700 mb-4">Banyak siswa keliru mengira bahwa <strong>katalis akan menggeser posisi kesetimbangan</strong> ke arah produk. Padahal, asas Le Chatelier tidak memasukkan katalis sebagai faktor penggeser. Mari kita pahami mengapa.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <!-- Kartu 1: Apa yang katalis lakukan -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Yang Katalis Lakukan</h5>
+                                <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1.5">
+                                    <li>Menurunkan <strong>energi aktivasi</strong> ($E_a$) reaksi.</li>
+                                    <li>Mempercepat <strong>sama besar</strong> laju reaksi maju ($v_{maju}$) dan laju reaksi balik ($v_{balik}$).</li>
+                                    <li>Mempercepat tercapainya keadaan setimbang (waktu lebih singkat).</li>
+                                    <li>Berpartisipasi dalam mekanisme reaksi, tapi <strong>teregenerasi</strong> di akhir (tidak terpakai).</li>
+                                </ul>
+                            </div>
+                            <!-- Kartu 2: Apa yang TIDAK katalis lakukan -->
+                            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                <h5 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1"><i class="fa-solid fa-circle-xmark text-rose-500 mr-1"></i>Yang Katalis TIDAK Lakukan</h5>
+                                <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1.5">
+                                    <li><strong>Tidak mengubah</strong> nilai $K_c$ atau $K_p$ (tetapan tetap pada suhu tertentu).</li>
+                                    <li><strong>Tidak menggeser</strong> posisi kesetimbangan.</li>
+                                    <li><strong>Tidak mengubah</strong> $\Delta H$ reaksi (entalpi tetap).</li>
+                                    <li><strong>Tidak mengubah</strong> energi dalam produk/reaktan (hanya jalan menuju sana yang dipersingkat).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Diagram konseptual -->
+                        <div class="bg-white p-4 rounded-lg border border-slate-200 mb-4">
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-diagram-project mr-1"></i>Diagram Energi Reaksi Berkat Katalis</h5>
+                            <div class="text-center text-xs text-slate-600 mb-2 math-line">
+                                $E_a$ turun, namun $\Delta H$ (selisih energi produk-reaktan) tetap sama.
+                            </div>
+                            <svg viewBox="0 0 400 180" class="w-full h-auto max-w-sm mx-auto" style="max-height: 180px;" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="40" y1="160" x2="380" y2="160" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="40" y1="20" x2="40" y2="160" stroke="#475569" stroke-width="1.5"/>
+                                <text x="380" y="175" font-size="10" fill="#475569" text-anchor="end">Koordinat Reaksi →</text>
+                                <text x="35" y="18" font-size="10" fill="#475569" text-anchor="end" transform="rotate(-90 35 18)">Energi</text>
+                                <line x1="60" y1="110" x2="100" y2="110" stroke="#0d9488" stroke-width="2.5"/>
+                                <text x="80" y="125" font-size="9" fill="#0d9488" text-anchor="middle">Reaktan</text>
+                                <line x1="320" y1="135" x2="360" y2="135" stroke="#14b8a6" stroke-width="2.5"/>
+                                <text x="340" y="150" font-size="9" fill="#14b8a6" text-anchor="middle">Produk</text>
+                                <path d="M 100 110 Q 230 20 320 135" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
+                                <text x="240" y="32" font-size="9" fill="#dc2626" text-anchor="middle">Tanpa Katalis (Ea tinggi)</text>
+                                <path d="M 100 110 Q 230 70 320 135" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+                                <text x="240" y="68" font-size="9" fill="#7c3aed" text-anchor="middle">Dengan Katalis (Ea turun)</text>
+                                <line x1="80" y1="110" x2="80" y2="135" stroke="#0891b2" stroke-width="1"/>
+                                <text x="55" y="125" font-size="9" fill="#0891b2" text-anchor="end">ΔH</text>
+                            </svg>
+                        </div>
+
+                        <!-- Pertanyaan inkuiri katalis -->
+                        <div class="bg-white p-5 rounded-lg border border-slate-200 mt-3">
+                            <h5 class="font-bold text-slate-800 mb-3 text-sm border-b pb-1"><i class="fa-solid fa-clipboard-question text-chem-500 mr-1"></i> Pertanyaan Inkuiri</h5>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-2">1. Jika katalis tidak menggeser kesetimbangan, mengapa industri Haber-Bosch tetap menggunakan katalis serbuk besi ($Fe + Al_2O_3$)?</label>
+                                    <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-2">2. Apakah nilai $K_c$ reaksi akan berubah jika katalis ditambahkan? Jelaskan alasannya!</label>
+                                    <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KONSEP FORMAL -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 shadow-sm keep-together">
+                        <h3 class="text-lg font-bold text-emerald-900 mb-3"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Konsep: Asas Le Chatelier</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Berdasarkan ketiga percobaan virtual di atas, Henri Le Chatelier (1884) merumuskan asas berikut:
+                        </p>
+                        <div class="bg-white p-4 rounded-lg border border-emerald-200 mb-3 text-center">
+                            <p class="text-sm font-bold text-emerald-900 italic">
+                                "Jika suatu sistem yang setimbang mengalami perubahan (gangguan), maka sistem akan bereaksi dengan menggeser kesetimbangannya ke arah yang dapat <strong>mengurangi pengaruh gangguan tersebut</strong>."
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p class="font-bold text-blue-700 mb-1">Konsentrasi</p>
+                                <p class="text-slate-700">Tambah reaktan → geser ke kanan (produk). Tambah produk → geser ke kiri (reaktan). Sistem "menetralkan" penambahan.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p class="font-bold text-orange-700 mb-1">Suhu</p>
+                                <p class="text-slate-700">Suhu naik → geser ke arah <strong>endoterm</strong> (menyerap panas). Suhu turun → geser ke arah <strong>eksoterm</strong> (melepas panas).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p class="font-bold text-emerald-700 mb-1">Tekanan (untuk gas)</p>
+                                <p class="text-slate-700">Tekanan naik → geser ke sisi dengan <strong>jumlah mol gas lebih sedikit</strong>. Volume naik → ke sisi mol gas lebih banyak.</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 bg-amber-50 p-3 rounded-lg border border-amber-200 text-xs text-amber-900">
+                            <strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Katalis TIDAK menggeser kesetimbangan.</strong> Katalis hanya mempercepat tercapainya kesetimbangan dengan menurunkan $E_a$ reaksi maju dan balik sama besar. Posisi kesetimbangan tetap.
+                        </div>
+                    </div>
+
+                    <!-- KESIMPULAN -->
+                    <div class="bg-chem-50 border border-chem-300 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-chem-900 mb-2"><i class="fa-solid fa-flag-checkered text-chem-600 mr-2"></i> Kesimpulan</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Berdasarkan fenomena minuman bersoda, prediksi, dan ketiga percobaan virtual di atas — tuliskan kesimpulanmu tentang Asas Le Chatelier. <strong>Bandingkan dengan prediksimu di awal</strong>: faktor apa yang kamu tebak benar? Faktor apa yang berbeda dari dugaanmu?
+                        </p>
+                        <textarea class="w-full p-3 border border-chem-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-chem-500 outline-none transition resize-none" rows="4" placeholder="Kesimpulanku: Asas Le Chatelier menyatakan bahwa... Faktor yang memengaruhi kesetimbangan adalah... Prediksiku tadi [sesuai/berbeda] karena..."></textarea>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <a href="index.html" class="text-sm text-slate-600 hover:text-slate-800 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button id="btnComplete" onclick="completeModule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition active:scale-95 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesai dan Kembali
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2"></h3>
+            <p id="modalMsg" class="text-slate-600 text-sm mb-6 whitespace-pre-line"></p>
+            <button onclick="closeModal()" class="w-full bg-chem-600 text-white py-2 rounded-lg font-semibold hover:bg-chem-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+/* ============================================================
+ * shared.js — KimIero Mini-LMS
+ * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
+ * Dipakai oleh: index.html + 5 modul HTML
+ * ============================================================ */
+
+// === KONFIGURASI ===
+const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
+
+const MODULES = [
+    { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
+    { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
+    { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
+    { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
+    { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
+];
+
+// === AUTH ===
+const STORAGE_USER_KEY = 'kimiero_user';
+
+function login(nama, kelas, absen, nis) {
+    const user = {
+        nama: nama.trim(),
+        kelas: kelas.trim(),
+        absen: absen.trim(),
+        nis: nis.trim(),
+        loginAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    return user;
+}
+
+function logout() {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    window.location.href = 'index.html';
+}
+
+function getCurrentUser() {
+    try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function requireLogin() {
+    if (!isLoggedIn()) {
+        alert('Kamu harus login dulu untuk mengakses modul.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
+
+// === PROGRESS TRACKING (USER-AWARE) ===
+// Key sekarang include NIS user supaya progress tidak bocor antar akun
+const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
+const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
+
+function getProgressKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getInputKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getModuleProgress(moduleId) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isModuleCompleted(moduleId) {
+    const p = getModuleProgress(moduleId);
+    return p && p.completed === true;
+}
+
+function isModuleUnlocked(moduleId) {
+    if (moduleId === 'm1') return true;
+    const idx = MODULES.findIndex(m => m.id === moduleId);
+    if (idx <= 0) return true;
+    const prevModule = MODULES[idx - 1];
+    return isModuleCompleted(prevModule.id);
+}
+
+function markModuleComplete(moduleId, scoreData, badgeEarned) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    const progress = {
+        completed: true,
+        score: scoreData?.totalScore ?? null,
+        pgScore: scoreData?.pgScore ?? null,
+        essayScore: scoreData?.essayScore ?? null,
+        detail: scoreData?.detail ?? '',
+                badgeEarned: badgeEarned !== false,
+        completedAt: new Date().toISOString()
+    };
+    localStorage.setItem(key, JSON.stringify(progress));
+    return progress;
+}
+
+        function isModuleBadgeEarned(moduleId) {
+            const p = getModuleProgress(moduleId);
+            return p && p.badgeEarned === true;
+        }
+
+function getOverallProgress() {
+    const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
+    return {
+        completed: completed,
+        total: MODULES.length,
+        percentage: Math.round(completed / MODULES.length * 100)
+    };
+}
+
+// === AUTO-SUBMIT KE SPREADSHEET ===
+async function submitToSpreadsheet(scoreData) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+        return { success: false, reason: "not_configured" };
+    }
+    const user = getCurrentUser();
+    if (!user) {
+        return { success: false, reason: "not_logged_in" };
+    }
+    const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama: user.nama,
+        kelas: user.kelas,
+        absen: user.absen,
+        nis: user.nis,
+        modul: scoreData.moduleId,
+        modulNama: scoreData.moduleName,
+        skorPG: scoreData.pgScore ?? 0,
+        skorEssay: scoreData.essayScore ?? 0,
+        skorTotal: scoreData.totalScore ?? 0,
+        detail: scoreData.detail ?? ''
+    };
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(payload).toString()
+        });
+        return { success: true };
+    } catch (err) {
+        console.error('Submit error:', err);
+        return { success: false, reason: "network_error", error: err.message };
+    }
+}
+
+// === AUTO-SAVE INPUT (USER-AWARE) ===
+function saveModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+        const id = el.id || el.name;
+        if (!id) return;
+        if (el.type === 'radio') {
+            if (el.checked) data['radio_' + el.name] = el.value;
+            return;
+        }
+        if (el.type === 'checkbox') {
+            const cbKey = 'cb_' + (el.id || el.name);
+            data[cbKey] = el.checked;
+            return;
+        }
+        data[id] = el.value;
+    });
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function restoreModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return false;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        let count = 0;
+        document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+            const id = el.id || el.name;
+            if (!id) return;
+            if (el.type === 'radio') {
+                const rk = 'radio_' + el.name;
+                if (data[rk] !== undefined && el.value === data[rk]) {
+                    el.checked = true;
+                    count++;
+                }
+                return;
+            }
+            if (el.type === 'checkbox') return;
+            if (data[id] !== undefined && data[id] !== '') {
+                el.value = data[id];
+                count++;
+            }
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            const cbKey = 'cb_' + (el.id || el.name);
+            if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
+        });
+        return count > 0;
+    } catch (e) { return false; }
+}
+
+// === HELPER UI ===
+function showToast(message, type = 'success') {
+    const colors = {
+        success: 'bg-emerald-600',
+        error: 'bg-rose-600',
+        info: 'bg-blue-600'
+    };
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+    }, 10);
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 2500);
+}
+
+// === INIT: Pasang auto-save listener di modul pages ===
+window.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const moduleId = body?.dataset?.module;
+    if (!moduleId) return;
+    
+    if (!requireLogin()) return;
+    
+    const restored = restoreModuleInputs(moduleId);
+    if (restored) {
+        setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target.matches('input, textarea, select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+});
+
+
+        function showModal(title, msg) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        function completeModule(scoreData) {
+            const moduleId = document.body.dataset.module;
+            const finalScore = scoreData || { totalScore: null, detail: 'Modul selesai tanpa kuis' };
+            
+            const allInputs = Array.from(document.querySelectorAll('textarea, input[type="text"], input[type="number"]'));
+            const filledCount = allInputs.filter(el => el.value.trim() !== '').length;
+            let badgeEarned = true;
+            if (filledCount < 4) {
+                badgeEarned = false;
+                showToast('⚠️ Modul selesai tanpa badge — jawaban kurang dari 4 field. Isi lebih lengkap untuk dapat medali!', 'info');
+            }
+            markModuleComplete(moduleId, finalScore, badgeEarned);
+            submitToSpreadsheet({
+                moduleId: moduleId.toUpperCase(),
+                moduleName: "Asas Le Chatelier",
+                pgScore: finalScore.pgScore || 0,
+                essayScore: finalScore.essayScore || 0,
+                totalScore: finalScore.totalScore || 0,
+                detail: finalScore.detail || ''
+            }).then(r => {
+                if (r.success) showToast('✓ Modul selesai & skor terkirim ke guru!', 'success');
+                else if (r.reason === 'not_configured') showToast('✓ Modul selesai (auto-submit belum dikonfigurasi)', 'success');
+                else showToast('✓ Modul selesai (lokal)', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1800);
+            });
+        }
+    </script>
+    <script>
+        // === SIMULASI 3: ASAS LE CHATELIER ===
+        function tambahReaktan() {
+            const tabung = document.getElementById('tabungKonsentrasi');
+            const status = document.getElementById('statusKonsentrasi');
+            // Warna merah FeSCN²⁺ menggelap saat SCN⁻ ditambah (geser kanan)
+            tabung.classList.remove('bg-rose-300');
+            tabung.classList.add('bg-rose-800'); 
+            status.classList.remove('opacity-0');
+        }
+        function resetKonsentrasi() {
+            const tabung = document.getElementById('tabungKonsentrasi');
+            const status = document.getElementById('statusKonsentrasi');
+            tabung.classList.remove('bg-rose-800');
+            tabung.classList.add('bg-rose-300');
+            status.classList.add('opacity-0');
+        }
+        function ubahSuhu(val) {
+            const gas = document.getElementById('tabungGas');
+            const efekPanas = document.getElementById('efekPanas');
+            const status = document.getElementById('statusSuhu');
+            
+            const opacity = val / 100;
+            gas.style.opacity = opacity;
+            
+            if (val > 50) {
+                const redIntensity = (val - 50) / 50; 
+                efekPanas.style.boxShadow = `inset 0 0 20px rgba(239, 68, 68, ${redIntensity})`;
+            } else {
+                efekPanas.style.boxShadow = `inset 0 0 0px rgba(239, 68, 68, 0)`;
+            }
+            
+            if (val > 80) {
+                status.innerHTML = "Visual: Tabung memerah, gas <span class='font-bold text-orange-800'>COKELAT PEKAT</span>.";
+            } else if (val > 20) {
+                status.innerHTML = "Visual: Gas mulai berwarna cokelat pudar.";
+            } else {
+                status.innerHTML = "Visual: Gas tidak berwarna.";
+            }
+        }
+
+        // === SIMULASI 3.3: PERUBAHAN TEKANAN (Piston Gas) ===
+        function ubahTekanan(val) {
+            const gas = document.getElementById('gasTekanan');
+            const piston = document.getElementById('pistonPlunger');
+            const status = document.getElementById('statusTekanan');
+            const volumeLabel = document.getElementById('volumeLabel');
+
+            // val 0 = tekanan rendah (volume besar), 100 = tekanan tinggi (volume kecil)
+            // Volume silinder berbanding terbalik dengan tekanan (Boyle: P1V1 = P2V2)
+            const volumePercent = 100 - (val * 0.55);   // dari 100% (val=0) → 45% (val=100)
+            const pistonTop = 100 - volumePercent;       // posisi plunger dari atas
+
+            // Pada kesetimbangan baru:
+            // Tekanan TINGGI → sistem geser ke sisi mol gas lebih sedikit (kiri: N2O4, tak berwarna) → opacity turun
+            // Tekanan RENDAH → sistem geser ke sisi mol gas lebih banyak (kanan: NO2, cokelat) → opacity naik
+            const equilibriumOpacity = 0.75 - (val / 100) * 0.55;  // 0.75 (rendah) → 0.20 (tinggi)
+
+            gas.style.height = volumePercent + '%';
+            gas.style.opacity = equilibriumOpacity.toFixed(2);
+            piston.style.top = pistonTop + '%';
+
+            // Hitung volume label (1.0 L pada val=50, ekspansi s/d 2.0 L saat val=0, kompresi s/d 0.45 L saat val=100)
+            const volumeLiter = (1.0 * (100 - val) / 50).toFixed(2);
+            volumeLabel.innerText = 'Volume: ' + volumeLiter + ' L';
+
+            if (val > 70) {
+                status.innerHTML = "Visual: Tekanan TINGGI → volume <strong>kecil</strong>. Sistem geser ke kiri (sisi 1 mol $N_2O_4$, <strong>tidak berwarna</strong>).";
+            } else if (val > 30) {
+                status.innerHTML = "Visual: Tekanan sedang → gas cokelat sedang.";
+            } else {
+                status.innerHTML = "Visual: Tekanan RENDAH → volume <strong>besar</strong>. Sistem geser ke kanan (sisi 2 mol $NO_2$, <strong>cokelat pekat</strong>).";
+            }
+            // FIX: MathJax tidak auto-render innerHTML baru — panggil typesetPromise secara eksplisit
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([status]).catch(() => {});
+            }
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5 — Evaluasi dan Refleksi</title>
+    <script>
+      MathJax = { tex: { inlineMath: [['$','$'],['\(','\)']], displayMath: [['$$','$$'],['\[','\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { chem: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',900:'#134e4a' } } } } };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        mjx-container { vertical-align: middle !important; line-height: 1 !important; padding: 0 0.05em !important; display: inline-block !important; color: #000 !important; font-weight: 600 !important; }
+        mjx-container[display="true"] { display: block !important; margin: 0.4em 0 !important; text-align: center; color: #000 !important; font-weight: 700 !important; }
+        mjx-container mjx-math mjx-mrow, mjx-container mjx-mi, mjx-container mjx-mn, mjx-container mjx-mo, mjx-container mjx-mtext { color: #000 !important; }
+        .math-line { line-height: 1.8 !important; }
+        .quiz-item, table, tr, thead, .keep-together { page-break-inside: avoid !important; break-inside: avoid !important; }
+        h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+        thead { display: table-header-group !important; }
+        @media print { body { background-color: white !important; color: #000 !important; } .no-print { display: none !important; } }
+    </style>
+</head>
+<body data-module="m5" class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-rose-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+                <i class="fa-solid fa-flask text-xl text-white/80"></i>
+                <div class="leading-tight">
+                    <p class="text-xs text-white/80">KimIero · Kesetimbangan Kimia</p>
+                    <p class="text-sm font-bold">Modul 5: Evaluasi dan Refleksi</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs sm:text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <button onclick="logout()" class="text-xs sm:text-sm bg-rose-500/30 hover:bg-rose-500/50 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1" title="Keluar dari akun">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+            <div class="bg-slate-100 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-chem-500 mr-2"></i> KEGIATAN 5: Uji Pemahaman</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="submitStatus" class="hidden text-xs font-semibold px-3 py-1 rounded-full border"></span>
+                    <span id="tabSwitchBadge" class="hidden text-xs font-semibold px-3 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300">
+                        <i class="fa-solid fa-eye mr-1"></i>Pindah tab: <span id="tabSwitchCount">0</span>x
+                    </span>
+                    <span class="text-sm font-semibold bg-chem-100 text-chem-800 px-3 py-1 rounded-full shadow-inner border border-chem-200">Skor: <span id="scoreDisplay">0 / 100</span></span>
+                </div>
+            </div>
+            <div class="p-6 md:p-8 space-y-8" id="quizContainer">
+                    
+                    <!-- Anti-cheat warning banner -->
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-xl p-4 mb-6 flex items-start gap-3 no-print">
+                        <i class="fa-solid fa-shield-halved text-rose-600 text-xl mt-0.5"></i>
+                        <div>
+                            <p class="text-sm font-bold text-rose-900">Mode Evaluasi — Pemantauan Aktif</p>
+                            <p class="text-xs text-rose-700 mt-1">Saat evaluasi berlangsung, sistem memantau apakah kamu pindah tab/aplikasi lain. Setiap perpindahan akan tercatat dan dilaporkan ke guru. <strong>Fokuslah di halaman ini sampai selesai.</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Soal 1 -->
+                    <div class="quiz-item" id="q1">
+                        <p class="font-semibold text-slate-800 mb-3">1. Suatu reaksi reversibel dikatakan telah mencapai keadaan setimbang dinamis apabila...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal1" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Reaksi telah berhenti sepenuhnya dan zat tidak bereaksi lagi.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal1" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Laju pembentukan produk persis sama dengan laju penguraiannya kembali menjadi reaktan.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal1" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Massa reaktan tersisa harus sama persis dengan massa produk yang terbentuk.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="quiz-item" id="q2">
+                        <p class="font-semibold text-slate-800 mb-3">2. Diketahui reaksi pembentukan gas Amonia: $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$. Persamaan tetapan kesetimbangan konsentrasi ($K_c$) yang benar adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal2" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">$K_c = \frac{[NH_3]^2}{[N_2][H_2]^3}$</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal2" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">$K_c = \frac{[N_2][H_2]^3}{[NH_3]^2}$</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal2" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">$K_c = [NH_3]^2$</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3 -->
+                    <div class="quiz-item" id="q3">
+                        <p class="font-semibold text-slate-800 mb-3">3. Pada reaksi sintesis Amonia (Haber-Bosch) yang bersifat eksotermik ($\Delta H < 0$), jika suhu diturunkan, apa yang terjadi pada kesetimbangan?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal3" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Kesetimbangan bergeser ke kiri, gas amonia berkurang.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal3" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Tidak ada pergeseran kesetimbangan.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal3" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Kesetimbangan bergeser ke kanan (eksoterm), produksi amonia bertambah.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4 -->
+                    <div class="quiz-item" id="q4">
+                        <p class="font-semibold text-slate-800 mb-3">4. Mengapa saat berada di pegunungan tinggi (kadar $O_2$ sangat rendah), orang bisa mengalami sesak napas jika dihubungkan dengan reaksi: $Hb + O_2 \rightleftharpoons HbO_2$ ?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal4" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Karena kadar $O_2$ turun, sistem bergeser ke kiri, sehingga pembentukan $HbO_2$ (oksihemoglobin) menurun drastis.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal4" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Karena kadar $O_2$ turun, sistem bergeser ke kanan membentuk lebih banyak $HbO_2$.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal4" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Karena tubuh memproduksi gas karbon monoksida yang menggantikan oksigen.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 5 (PG Baru - Tekanan) -->
+                    <div class="quiz-item" id="q5">
+                        <p class="font-semibold text-slate-800 mb-3">5. Pada reaksi $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$, jika tekanan pada sistem diperbesar, kesetimbangan akan bergeser ke...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal5" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Kiri (ke arah reaktan), karena jumlah mol gas lebih banyak (4 mol).</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal5" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Kanan (ke arah produk), karena jumlah mol gas lebih sedikit (2 mol) sehingga mengurangi tekanan.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal5" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Tidak bergeser, karena tekanan tidak memengaruhi kesetimbangan gas.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 6 (PG Baru - Katalis) -->
+                    <div class="quiz-item" id="q6">
+                        <p class="font-semibold text-slate-800 mb-3">6. Penambahan katalis pada sistem kesetimbangan akan menyebabkan...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal6" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Nilai $K_c$ bertambah besar, produk lebih banyak.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal6" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Posisi kesetimbangan bergeser ke kanan (ke arah produk).</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal6" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Laju maju dan laju balik sama-sama naik, $K_c$ tetap, hanya waktu tercapainya setimbang yang lebih cepat.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 7 (PG Baru - Qc) -->
+                    <div class="quiz-item" id="q7">
+                        <p class="font-semibold text-slate-800 mb-3">7. Diketahui suatu reaksi memiliki $K_c = 4.0$ pada suhu tertentu. Jika pada suatu saat diukur $Q_c = 1.0$, maka reaksi akan...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal7" value="A" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Bergeser ke kanan (membentuk produk) karena $Q_c < K_c$.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal7" value="B" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Bergeser ke kiri (membentuk reaktan) karena $Q_c < K_c$.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="soal7" value="C" class="w-4 h-4 text-chem-600">
+                                <span class="text-sm text-slate-700">Sudah setimbang karena nilai $Q_c$ dan $K_c$ sudah dekat.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- BLOK PETUNJUK FORMAT ESSAY -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5 shadow-sm mb-2">
+                        <h4 class="font-bold text-indigo-900 mb-2 text-sm"><i class="fa-solid fa-keyboard text-indigo-600 mr-1"></i> Petunjuk Menulis Rumus di Kolom Jawaban Essay</h4>
+                        <p class="text-xs text-slate-700 mb-3">Kamu boleh menulis rumus dengan <strong>dua gaya</strong> — keduanya akan diterima oleh sistem penilaian:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <p class="text-xs font-bold text-slate-800 mb-1">Gaya 1: MathJax (direkomendasikan)</p>
+                                <p class="text-xs text-slate-600 mb-1">Bungkus rumus dengan tanda <code class="bg-slate-100 px-1 rounded">$</code> di awal dan akhir:</p>
+                                <code class="text-[10px] block bg-slate-100 p-2 rounded mt-1">$K_c = \frac{[NH_3]^2}{[N_2][H_2]^3}$</code>
+                            </div>
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <p class="text-xs font-bold text-slate-800 mb-1">Gaya 2: Plain text (lebih simpel)</p>
+                                <p class="text-xs text-slate-600 mb-1">Pakai tanda <code class="bg-slate-100 px-1 rounded">^</code> untuk pangkat, <code class="bg-slate-100 px-1 rounded">*</code> untuk kali:</p>
+                                <code class="text-[10px] block bg-slate-100 p-2 rounded mt-1">Kc = [NH3]^2 / ([N2] * [H2]^3)</code>
+                            </div>
+                        </div>
+                        <div class="bg-amber-100 border border-amber-200 rounded p-2 text-xs text-amber-900">
+                            <strong><i class="fa-solid fa-lightbulb mr-1"></i>Tips penilaian:</strong> Sistem akan mengecek <strong>kata kunci</strong> (rumus, simbol kimia, nilai akhir) di jawabanmu. Tuliskan langkah perhitungan + hasil akhir dengan jelas agar dapat skor maksimal.
+                        </div>
+                    </div>
+
+                    <!-- Soal Essay 8 - Perhitungan Kc -->
+                    <div class="quiz-item" id="q8">
+                        <p class="font-semibold text-slate-800 mb-2">8. <span class="text-xs bg-chem-100 text-chem-800 px-2 py-0.5 rounded-full font-bold">Essay - 10 poin</span></p>
+                        <p class="text-sm text-slate-700 mb-3">Untuk reaksi $2SO_{2(g)} + O_{2(g)} \rightleftharpoons 2SO_{3(g)}$ pada suhu tertentu, diketahui konsentrasi setimbang: $[SO_2] = 0.10$ M, $[O_2] = 0.20$ M, $[SO_3] = 0.40$ M. Hitunglah nilai $K_c$ pada suhu tersebut. Tuliskan langkah perhitunganmu.</p>
+                        <div class="text-[11px] text-slate-500 mb-1 ml-1"><i class="fa-solid fa-tag mr-1"></i>Kata kunci yang dicek: rumus $K_c$ lengkap, subtitusi nilai, dan hasil akhir <strong>Kc ≈ 80</strong></div>
+                        <textarea id="soal8" class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="4" placeholder="Contoh: Kc = [SO3]^2 / ([SO2]^2 * [O2]) = (0.40)^2 / ((0.10)^2 * 0.20) = 0.16 / 0.002 = 80"></textarea>
+                    </div>
+
+                    <!-- Soal Essay 9 - Perhitungan Kp dengan Δn -->
+                    <div class="quiz-item" id="q9">
+                        <p class="font-semibold text-slate-800 mb-2">9. <span class="text-xs bg-chem-100 text-chem-800 px-2 py-0.5 rounded-full font-bold">Essay - 10 poin</span></p>
+                        <p class="text-sm text-slate-700 mb-3">Pada reaksi $N_{2(g)} + 3H_{2(g)} \rightleftharpoons 2NH_{3(g)}$, diketahui $K_c = 0.50$ pada suhu 400 K. Hitunglah nilai $K_p$ menggunakan hubungan $K_p = K_c(RT)^{\Delta n}$. (Konstanta gas $R = 0.0821$ L·atm/mol·K). Tuliskan langkah perhitunganmu.</p>
+                        <div class="text-[11px] text-slate-500 mb-1 ml-1"><i class="fa-solid fa-tag mr-1"></i>Kata kunci yang dicek: <strong>Δn = -2</strong>, subtitusi RT, dan hasil akhir <strong>Kp ≈ 4.6 × 10⁻⁴</strong></div>
+                        <textarea id="soal9" class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none font-mono" rows="4" placeholder="Contoh: Δn = 2 - (1+3) = -2. Kp = Kc*(RT)^Δn = 0.50*(0.0821*400)^-2 = 0.50*(32.84)^-2 = 0.50/1078.4 = 4.64e-4"></textarea>
+                    </div>
+
+                    <!-- Soal Essay 10 - Analisis Kasus -->
+                    <div class="quiz-item" id="q10">
+                        <p class="font-semibold text-slate-800 mb-2">10. <span class="text-xs bg-chem-100 text-chem-800 px-2 py-0.5 rounded-full font-bold">Essay Analisis - 10 poin</span></p>
+                        <p class="text-sm text-slate-700 mb-3">Seorang siswa melakukan eksperimen pada reaksi endoterm $PCl_{5(g)} \rightleftharpoons PCl_{3(g)} + Cl_{2(g)}$. Saat suhu dinaikkan, warna gas menjadi lebih kuning pekat. Saat volume tabung diperkecil (tekanan naik), warna memudar. Jelaskan dengan asas Le Chatelier mengapa kedua pengamatan tersebut terjadi, dan tentukan apa yang seharusnya dilakukan siswa jika ingin memaksimalkan jumlah produk $Cl_2$.</p>
+                        <div class="text-[11px] text-slate-500 mb-1 ml-1"><i class="fa-solid fa-tag mr-1"></i>Kata kunci yang dicek: <strong>endoterm</strong>, <strong>suhu naik → geser kanan</strong>, <strong>tekanan naik → geser kiri</strong> (sisi mol lebih sedikit), <strong>mol gas lebih sedikit</strong>, <strong>suhu tinggi &amp; tekanan rendah</strong> untuk maksimalkan $Cl_2$</div>
+                        <textarea id="soal10" class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="5" placeholder="Jawabanmu..."></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 no-print">
+                        <button onclick="cekJawaban()" class="flex-1 bg-chem-600 hover:bg-chem-700 text-white py-3 rounded-xl font-bold shadow-md transition active:scale-95 text-base">Kumpulkan Jawaban dan Cek Skor</button>
+                    </div>
+                    
+                    <div id="quizFeedback" class="hidden p-4 rounded-lg font-medium text-center shadow-inner"></div>
+                </div>
+        </div>
+        <div id="refleksi-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+            <div class="bg-slate-100 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-book-open-reader text-chem-500 mr-2"></i> REFLEKSI dan PENUTUP</h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-8">
+                    
+                    <!-- Refleksi Diri -->
+                    <div class="bg-chem-50 border border-chem-200 rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-chem-900 mb-3"><i class="fa-solid fa-square-check mr-2"></i> Refleksi Diri</h3>
+                        <p class="text-sm text-slate-700 mb-4">Berikan tanda centang pada pernyataan berikut sesuai dengan tingkat pemahamanmu setelah mempelajari LKPD ini:</p>
+                        
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" class="mt-1 w-4 h-4 text-chem-600 rounded">
+                                <span class="text-sm text-slate-700">1. Saya memahami perbedaan reaksi reversible (dua arah) dan irreversible (satu arah).</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" class="mt-1 w-4 h-4 text-chem-600 rounded">
+                                <span class="text-sm text-slate-700">2. Saya bisa menyusun tabel MRS dan menghitung nilai tetapan kesetimbangan ($K_c$).</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" class="mt-1 w-4 h-4 text-chem-600 rounded">
+                                <span class="text-sm text-slate-700">3. Saya mengerti bagaimana faktor suhu, tekanan, dan konsentrasi menggeser arah kesetimbangan sistem.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" class="mt-1 w-4 h-4 text-chem-600 rounded">
+                                <span class="text-sm text-slate-700">4. Saya memahami penerapan konsep kesetimbangan kimia dalam kehidupan sehari-hari dan industri.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Refleksi Terbuka (Metakognisi) -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-indigo-900 mb-3"><i class="fa-solid fa-brain mr-2"></i> Refleksi Mendalam (Metakognisi)</h3>
+                        <p class="text-sm text-slate-700 mb-4">Jawab pertanyaan reflektif berikut dengan jujur untuk membantumu memahami proses belajarmu sendiri:</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Bagian konsep mana yang menurutmu paling <strong>mudah dipahami</strong>? Mengapa?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Contoh: Konsep Kc dan Kp, karena rumusnya jelas..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Bagian mana yang paling <strong>sulit dipahami</strong>? Apa yang membuatnya sulit?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Contoh: Hubungan Qc dengan arah reaksi, karena saya bingung kapan lebih/kurang..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">3. Berikan <strong>satu contoh kesetimbangan kimia</strong> yang kamu temui di rumah atau sekitarmu (selain yang sudah dibahas di LKPD ini)!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Contoh: pelarutan gula dalam teh, penguapan air di gelas, dll..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tantangan Rumah (Pengayaan) -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-amber-900 mb-2"><i class="fa-solid fa-house-chimney-user mr-2"></i> Tantangan Rumah (Pengayaan)</h3>
+                        <p class="text-sm text-slate-700 mb-4">
+                            Pilih <strong>satu</strong> dari tiga tantangan berikut untuk dikerjakan di rumah sebagai pengayaan. Tuliskan laporan singkat (1-2 paragraf) di kolom yang tersedia. Boleh dilengkapi foto/sketsa pendukung di buku catatan fisik.
+                        </p>
+
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 hover:border-amber-300 transition">
+                                <p class="text-sm font-bold text-amber-800 mb-1"><i class="fa-solid fa-utensils mr-1"></i> Pilihan A — Eksplorasi Dapur</p>
+                                <p class="text-xs text-slate-700">Temukan <strong>2 contoh kesetimbangan kimia</strong> di dapur rumahmu (selain yang sudah dibahas di LKPD). Untuk tiap contoh, identifikasi: (1) reaktan dan produk, (2) minimal 1 faktor (suhu/konsentrasi/tekanan) yang memengaruhi kesetimbangan, (3) bukti observasi yang kamu lihat.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 hover:border-amber-300 transition">
+                                <p class="text-sm font-bold text-amber-800 mb-1"><i class="fa-solid fa-briefcase mr-1"></i> Pilihan B — Riset Profesi</p>
+                                <p class="text-xs text-slate-700">Riset <strong>1 profesi</strong> yang memanfaatkan konsep kesetimbangan kimia (mis. insinyur kimia, apoteker, ahli lingkungan, dokter, ilmuwan material). Jelaskan: (1) profesi apa, (2) contoh aplikasi kesetimbangan di pekerjaan mereka, (3) mengapa pemahaman kesetimbangan krusial untuk profesi itu.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 hover:border-amber-300 transition">
+                                <p class="text-sm font-bold text-amber-800 mb-1"><i class="fa-solid fa-earth-asia mr-1"></i> Pilihan C — Isu Kontemporer</p>
+                                <p class="text-xs text-slate-700">Pilih <strong>1 isu terkini</strong> yang berkaitan dengan kesetimbangan kimia: pengasaman laut (ocean acidification), penangkapan karbon (carbon capture dan storage), fermentasi makanan tradisional, atau pembuatan vaksin. Jelaskan bagaimana konsep kesetimbangan kimia membantu memahami atau menyelesaikan isu tersebut.</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-amber-800 mb-2 italic">Tuliskan pilihan (A/B/C) dan jawabanmu di kolom di bawah ini:</p>
+                        <textarea class="w-full p-4 border border-slate-300 rounded-xl text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none shadow-inner" rows="5" placeholder="Saya pilih [A/B/C]: ...
+
+[ Tuliskan analisis lengkapmu di sini — sebutkan reaktan/produk, faktor yang memengaruhi, dan kesimpulanmu ]"></textarea>
+                    </div>
+
+                    <!-- Tombol Cetak / PDF Baru -->
+                    <div class="text-center mt-6 no-print border-t border-slate-200 pt-6">
+                        <button onclick="cetakLaporanSiswa()" class="w-full bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition active:scale-95 text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan Laporan LKPD (PDF)
+                        </button>
+                        <p class="text-xs text-slate-500 mt-2">Pastikan Identitas Nama dan Kelas sudah terisi sebelum dicetak.</p>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <a href="index.html" class="text-sm text-slate-600 hover:text-slate-800 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button id="btnComplete" onclick="completeModule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition active:scale-95 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesai dan Kembali
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2"></h3>
+            <p id="modalMsg" class="text-slate-600 text-sm mb-6 whitespace-pre-line"></p>
+            <button onclick="closeModal()" class="w-full bg-chem-600 text-white py-2 rounded-lg font-semibold hover:bg-chem-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+/* ============================================================
+ * shared.js — KimIero Mini-LMS
+ * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
+ * Dipakai oleh: index.html + 5 modul HTML
+ * ============================================================ */
+
+// === KONFIGURASI ===
+const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
+
+const MODULES = [
+    { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
+    { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
+    { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
+    { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
+    { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
+];
+
+// === AUTH ===
+const STORAGE_USER_KEY = 'kimiero_user';
+
+function login(nama, kelas, absen, nis) {
+    const user = {
+        nama: nama.trim(),
+        kelas: kelas.trim(),
+        absen: absen.trim(),
+        nis: nis.trim(),
+        loginAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    return user;
+}
+
+function logout() {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    window.location.href = 'index.html';
+}
+
+function getCurrentUser() {
+    try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function requireLogin() {
+    if (!isLoggedIn()) {
+        alert('Kamu harus login dulu untuk mengakses modul.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
+
+// === PROGRESS TRACKING (USER-AWARE) ===
+// Key sekarang include NIS user supaya progress tidak bocor antar akun
+const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
+const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
+
+function getProgressKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getInputKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
+}
+
+function getModuleProgress(moduleId) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
+
+function isModuleCompleted(moduleId) {
+    const p = getModuleProgress(moduleId);
+    return p && p.completed === true;
+}
+
+function isModuleUnlocked(moduleId) {
+    if (moduleId === 'm1') return true;
+    const idx = MODULES.findIndex(m => m.id === moduleId);
+    if (idx <= 0) return true;
+    const prevModule = MODULES[idx - 1];
+    return isModuleCompleted(prevModule.id);
+}
+
+function markModuleComplete(moduleId, scoreData, badgeEarned) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    const progress = {
+        completed: true,
+        score: scoreData?.totalScore ?? null,
+        pgScore: scoreData?.pgScore ?? null,
+        essayScore: scoreData?.essayScore ?? null,
+        detail: scoreData?.detail ?? '',
+                badgeEarned: badgeEarned !== false,
+        completedAt: new Date().toISOString()
+    };
+    localStorage.setItem(key, JSON.stringify(progress));
+    return progress;
+}
+
+        function isModuleBadgeEarned(moduleId) {
+            const p = getModuleProgress(moduleId);
+            return p && p.badgeEarned === true;
+        }
+
+function getOverallProgress() {
+    const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
+    return {
+        completed: completed,
+        total: MODULES.length,
+        percentage: Math.round(completed / MODULES.length * 100)
+    };
+}
+
+// === AUTO-SUBMIT KE SPREADSHEET ===
+async function submitToSpreadsheet(scoreData) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+        return { success: false, reason: "not_configured" };
+    }
+    const user = getCurrentUser();
+    if (!user) {
+        return { success: false, reason: "not_logged_in" };
+    }
+    const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama: user.nama,
+        kelas: user.kelas,
+        absen: user.absen,
+        nis: user.nis,
+        modul: scoreData.moduleId,
+        modulNama: scoreData.moduleName,
+        skorPG: scoreData.pgScore ?? 0,
+        skorEssay: scoreData.essayScore ?? 0,
+        skorTotal: scoreData.totalScore ?? 0,
+        detail: scoreData.detail ?? ''
+    };
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(payload).toString()
+        });
+        return { success: true };
+    } catch (err) {
+        console.error('Submit error:', err);
+        return { success: false, reason: "network_error", error: err.message };
+    }
+}
+
+// === AUTO-SAVE INPUT (USER-AWARE) ===
+function saveModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+        const id = el.id || el.name;
+        if (!id) return;
+        if (el.type === 'radio') {
+            if (el.checked) data['radio_' + el.name] = el.value;
+            return;
+        }
+        if (el.type === 'checkbox') {
+            const cbKey = 'cb_' + (el.id || el.name);
+            data[cbKey] = el.checked;
+            return;
+        }
+        data[id] = el.value;
+    });
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function restoreModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return false;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        let count = 0;
+        document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+            const id = el.id || el.name;
+            if (!id) return;
+            if (el.type === 'radio') {
+                const rk = 'radio_' + el.name;
+                if (data[rk] !== undefined && el.value === data[rk]) {
+                    el.checked = true;
+                    count++;
+                }
+                return;
+            }
+            if (el.type === 'checkbox') return;
+            if (data[id] !== undefined && data[id] !== '') {
+                el.value = data[id];
+                count++;
+            }
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            const cbKey = 'cb_' + (el.id || el.name);
+            if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
+        });
+        return count > 0;
+    } catch (e) { return false; }
+}
+
+// === HELPER UI ===
+function showToast(message, type = 'success') {
+    const colors = {
+        success: 'bg-emerald-600',
+        error: 'bg-rose-600',
+        info: 'bg-blue-600'
+    };
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+    }, 10);
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 2500);
+}
+
+// === INIT: Pasang auto-save listener di modul pages ===
+window.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const moduleId = body?.dataset?.module;
+    if (!moduleId) return;
+    
+    if (!requireLogin()) return;
+    
+    const restored = restoreModuleInputs(moduleId);
+    if (restored) {
+        setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target.matches('input, textarea, select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+});
+
+
+        function showModal(title, msg) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        function completeModule(scoreData) {
+            const moduleId = document.body.dataset.module;
+            const finalScore = scoreData || { totalScore: null, detail: 'Modul selesai tanpa kuis' };
+            
+            const skor = window.lastCalculatedScore;
+            let badgeEarned = true;
+            if (skor === undefined || skor === null || skor === 0) {
+                badgeEarned = false;
+                showToast('⚠️ Modul selesai tanpa badge — kuis belum dijawab. Jawab kuis untuk dapat medali!', 'info');
+            }
+            // Anti-cheat: kirim tabSwitchCount ke spreadsheet
+            const tabCount = window.tabSwitchCount || 0;
+            markModuleComplete(moduleId, finalScore, badgeEarned);
+            submitToSpreadsheet({
+                moduleId: moduleId.toUpperCase(),
+                moduleName: "Evaluasi & Refleksi",
+                detail: (finalScore.detail || '') + (tabCount > 0 ? ' | Tab switch: ' + tabCount + 'x' : ''),
+                pgScore: finalScore.pgScore || 0,
+                essayScore: finalScore.essayScore || 0,
+                totalScore: finalScore.totalScore || 0,
+                detail: finalScore.detail || ''
+            }).then(r => {
+                if (r.success) showToast('✓ Modul selesai & skor terkirim ke guru!', 'success');
+                else if (r.reason === 'not_configured') showToast('✓ Modul selesai (auto-submit belum dikonfigurasi)', 'success');
+                else showToast('✓ Modul selesai (lokal)', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1800);
+            });
+        }
+    </script>
+    <script>
+        // === KEGIATAN 5: KUIS EVALUASI ===
+        function cekJawaban() {
+            const nama = document.getElementById('namaSiswa').value.trim();
+            const kelas = document.getElementById('kelasSiswa').value.trim();
+            const absen = document.getElementById('absenSiswa').value.trim();
+            
+            if (!nama || !kelas || !absen) {
+                showModal("Identitas Belum Lengkap", "Silakan isi Nama, Kelas, dan No. Absen terlebih dahulu di bagian atas LKPD!");
+                return;
+            }
+            
+            let score = 0;
+            const q1 = document.querySelector('input[name="soal1"]:checked');
+            const q2 = document.querySelector('input[name="soal2"]:checked');
+            const q3 = document.querySelector('input[name="soal3"]:checked');
+            const q4 = document.querySelector('input[name="soal4"]:checked');
+            const q5 = document.querySelector('input[name="soal5"]:checked');
+            const q6 = document.querySelector('input[name="soal6"]:checked');
+            const q7 = document.querySelector('input[name="soal7"]:checked');
+            const q8 = document.getElementById('soal8').value.trim();
+            const q9 = document.getElementById('soal9').value.trim();
+            const q10 = document.getElementById('soal10').value.trim();
+            
+            document.querySelectorAll('.quiz-item').forEach(el => el.classList.remove('bg-red-50', 'bg-green-50', 'bg-amber-50', 'p-4', 'rounded-xl', 'border-green-300', 'border-red-300', 'border-amber-300'));
+            
+            if(!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7 || !q8 || !q9 || !q10) {
+                showModal("Peringatan", "Silakan jawab semua 10 soal terlebih dahulu ya! (7 PG + 3 Essay)");
+                return;
+            }
+
+            // 7 PG @ 10 poin = 70 poin
+            const answers = [
+                { q: q1, id: 'q1', correct: 'B' },
+                { q: q2, id: 'q2', correct: 'A' },
+                { q: q3, id: 'q3', correct: 'C' },
+                { q: q4, id: 'q4', correct: 'A' },
+                { q: q5, id: 'q5', correct: 'B' },
+                { q: q6, id: 'q6', correct: 'C' },
+                { q: q7, id: 'q7', correct: 'A' }
+            ];
+            answers.forEach(item => {
+                if (item.q.value === item.correct) {
+                    score += 10;
+                    document.getElementById(item.id).classList.add('bg-green-50', 'p-4', 'rounded-xl', 'border-green-300');
+                } else {
+                    document.getElementById(item.id).classList.add('bg-red-50', 'p-4', 'rounded-xl', 'border-red-300');
+                }
+            });
+
+            // 3 Essay: dinilai berdasarkan kata kunci & nilai akhir
+            let essayScore = 0;
+            let essayFeedback = [];
+
+            // === Q8: Kc untuk 2SO2 + O2 ⇌ 2SO3 ===
+            // Jawaban benar: Kc = [SO3]^2/([SO2]^2*[O2]) = (0.4)^2/((0.1)^2*0.2) = 0.16/0.002 = 80
+            const a8 = q8.toLowerCase();
+            let q8Score = 0;
+            // Cek rumus: harus ada [SO3] dan [SO2] dan [O2] atau sebutan pangkat
+            const a8HasFormula = /\[so3\]/i.test(q8) && /\[so2\]/i.test(q8) && /\[o2\]/i.test(q8);
+            // Cek hasil akhir 80
+            const a8HasResult = /\b80\b/.test(q8) || /\b80\.0\b/.test(q8);
+            // Cek subtitusi (0.4)^2 atau 0.16 dan (0.1)^2 atau 0.002
+            const a8HasSubst = /0\.4\^?2|0\.16/.test(q8) && /0\.1\^?2|0\.01|0\.002/.test(q8);
+            if (a8HasFormula) q8Score += 3;
+            if (a8HasSubst) q8Score += 3;
+            if (a8HasResult) q8Score += 4;
+            essayScore += q8Score;
+            essayFeedback.push(`Q8: ${q8Score}/10 ${q8Score === 10 ? '✓' : '(' + (a8HasFormula ? '✓rumus' : '✗rumus') + ' ' + (a8HasSubst ? '✓subst' : '✗subst') + ' ' + (a8HasResult ? '✓hasil' : '✗hasil') + ')'}`);
+            document.getElementById('q8').classList.add(q8Score >= 7 ? 'bg-green-50' : q8Score >= 4 ? 'bg-amber-50' : 'bg-red-50', 'p-4', 'rounded-xl', q8Score >= 7 ? 'border-green-300' : q8Score >= 4 ? 'border-amber-300' : 'border-red-300');
+
+            // === Q9: Kp untuk N2 + 3H2 ⇌ 2NH3, Kc=0.5, T=400K ===
+            // Δn = 2 - (1+3) = -2 ; Kp = 0.5*(0.0821*400)^-2 = 0.5*(32.84)^-2 ≈ 4.64e-4
+            const a9 = q9.toLowerCase();
+            let q9Score = 0;
+            // Cek Δn = -2
+            const a9HasDeltaN = /δn\s*=\s*-?\s*2|δn\s*=\s*-\s*2|δn=-2|delta\s*n\s*=\s*-\s*2/i.test(q9) || 
+                                (/-2/.test(q9) && /δn|delta\s*n/i.test(q9));
+            // Cek RT = 0.0821*400 = 32.84
+            const a9HasRT = /0\.0821\s*\*\s*400|32\.84|RT\s*=\s*32/i.test(q9);
+            // Cek hasil akhir sekitar 4.6e-4 atau 0.00046 atau 4.64*10^-4
+            const a9HasResult = /4\.6\s*[×x*]?\s*10\s*\^?\s*-*4|4\.64\s*[×x*]?\s*10\s*\^?\s*-*4|0\.00046|4\.6e-?4|4\.64e-?4/i.test(q9);
+            if (a9HasDeltaN) q9Score += 3;
+            if (a9HasRT) q9Score += 3;
+            if (a9HasResult) q9Score += 4;
+            essayScore += q9Score;
+            essayFeedback.push(`Q9: ${q9Score}/10 ${q9Score === 10 ? '✓' : '(' + (a9HasDeltaN ? '✓Δn' : '✗Δn') + ' ' + (a9HasRT ? '✓RT' : '✗RT') + ' ' + (a9HasResult ? '✓hasil' : '✗hasil') + ')'}`);
+            document.getElementById('q9').classList.add(q9Score >= 7 ? 'bg-green-50' : q9Score >= 4 ? 'bg-amber-50' : 'bg-red-50', 'p-4', 'rounded-xl', q9Score >= 7 ? 'border-green-300' : q9Score >= 4 ? 'border-amber-300' : 'border-red-300');
+
+            // === Q10: Analisis PCl5 endoterm ===
+            // Harus mention: endoterm, suhu naik → geser kanan/produk, tekanan naik → geser kiri/reaktan/mol sedikit
+            // Untuk maksimalkan Cl2: suhu tinggi + tekanan rendah
+            const a10 = q10.toLowerCase();
+            let q10Score = 0;
+            const a10Kw = {
+                endoterm: /endoterm/.test(a10),
+                suhuNaikGeserKanan: (/(suhu|temperatur).*(naik|tinggi|dinaikkan)/.test(a10) && /(kanan|maju|produk|pccl3|pcl3|cl2)/.test(a10)) || /(kanan|produk)/.test(a10) && /(suhu|panas)/.test(a10),
+                tekananNaikGeserKiri: (/(tekanan|volume).*(naik|kecil|diperkecil)/.test(a10) && /(kiri|balik|reaktan|pcl5)/.test(a10)) || /(kiri|reaktan)/.test(a10) && /tekanan/.test(a10),
+                molSedikit: /mol.*sedikit|lebih sedikit|sisi.*1\s*mol|fewer\s*mol/i.test(a10),
+                maksimalSuhuTinggi: /suhu.*tinggi|suhu.*naik|dinaikkan/i.test(a10),
+                maksimalTekananRendah: /tekanan.*rendah|tekanan.*turun|diturunkan|volume.*besar/i.test(a10)
+            };
+            const matchedCount = Object.values(a10Kw).filter(Boolean).length;
+            // 6 kata kunci, masing-masing ~1.67 poin (rounding: 1.67 * matched)
+            q10Score = Math.min(10, Math.round(matchedCount * 10 / 6));
+            essayScore += q10Score;
+            const matchedKwList = Object.entries(a10Kw).filter(([_, v]) => v).map(([k]) => k);
+            essayFeedback.push(`Q10: ${q10Score}/10 (cocok: ${matchedCount}/6: ${matchedKwList.join(', ') || 'tidak ada'})`);
+            document.getElementById('q10').classList.add(q10Score >= 7 ? 'bg-green-50' : q10Score >= 4 ? 'bg-amber-50' : 'bg-red-50', 'p-4', 'rounded-xl', q10Score >= 7 ? 'border-green-300' : q10Score >= 4 ? 'border-amber-300' : 'border-red-300');
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const pgScore = score;                    // maks 70
+            const totalScore = pgScore + essayScore;  // maks 100
+            scoreDisplay.innerText = totalScore + ' / 100';
+            window.lastCalculatedScore = totalScore;  // simpan total untuk rekap guru
+            
+            const feedbackBox = document.getElementById('quizFeedback');
+            feedbackBox.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'bg-amber-100', 'text-amber-800');
+            
+            if (totalScore >= 85) {
+                feedbackBox.classList.add('bg-green-100', 'text-green-800');
+                feedbackBox.innerHTML = `<i class='fa-solid fa-trophy text-yellow-500 mr-2'></i>Luar Biasa, <strong>${nama}</strong>! Total: ${totalScore}/100 (PG: ${pgScore}/70, Essay: ${essayScore}/30). <br><span class="text-xs font-normal">${essayFeedback.join(' · ')}</span>`;
+            } else if (totalScore >= 60) {
+                feedbackBox.classList.add('bg-amber-100', 'text-amber-800');
+                feedbackBox.innerHTML = `Kerja bagus, <strong>${nama}</strong>! Total: ${totalScore}/100 (PG: ${pgScore}/70, Essay: ${essayScore}/30). <br><span class="text-xs font-normal">${essayFeedback.join(' · ')}</span><br><span class="text-xs">Cek kotak merah/oranye untuk jawaban yang masih kurang tepat.</span>`;
+            } else {
+                feedbackBox.classList.add('bg-red-100', 'text-red-800');
+                feedbackBox.innerHTML = `Jangan menyerah, <strong>${nama}</strong>! Total: ${totalScore}/100 (PG: ${pgScore}/70, Essay: ${essayScore}/30). <br><span class="text-xs font-normal">${essayFeedback.join(' · ')}</span><br><span class="text-xs">Amati kembali modul konsep di tab 1-4, lalu coba jawab ulang soal yang salah.</span>`;
+            }
+
+            // === AUTO-SUBMIT KE SPREADSHEET GURU ===
+            const submitData = {
+                waktu: new Date().toLocaleString('id-ID'),
+                nama: nama,
+                kelas: kelas,
+                absen: absen,
+                skorPG: pgScore,
+                skorEssay: essayScore,
+                skorTotal: totalScore,
+                detailEssay: essayFeedback.join(' | ')
+            };
+
+            // Tampilkan indikator "Mengirim..." dulu
+            const statusBadge = document.getElementById('submitStatus');
+            if (statusBadge) {
+                statusBadge.classList.remove('hidden', 'bg-slate-100', 'text-slate-600', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700', 'bg-amber-100', 'text-amber-700');
+                statusBadge.classList.add('bg-blue-100', 'text-blue-700');
+                statusBadge.innerHTML = "<i class='fa-solid fa-circle-notch fa-spin mr-1'></i>Mengirim skor...";
+            }
+
+            submitToSpreadsheet(submitData).then(result => {
+                if (!statusBadge) return;
+                statusBadge.classList.remove('bg-blue-100', 'text-blue-700');
+                if (result.success) {
+                    statusBadge.classList.add('bg-green-100', 'text-green-700');
+                    statusBadge.innerHTML = "<i class='fa-solid fa-check-circle mr-1'></i>Skor terkirim ke guru";
+                } else if (result.reason === 'not_configured') {
+                    statusBadge.classList.add('bg-amber-100', 'text-amber-700');
+                    statusBadge.innerHTML = "<i class='fa-solid fa-info-circle mr-1'></i>Auto-submit belum dikonfigurasi — skor tersimpan lokal saja";
+                } else {
+                    statusBadge.classList.add('bg-red-100', 'text-red-700');
+                    statusBadge.innerHTML = "<i class='fa-solid fa-triangle-exclamation mr-1'></i>Gagal kirim (jaringan). Cetak PDF sebagai cadangan.";
+                }
+            });
+        }
+
+        // === FUNGSI AUTO-SUBMIT
+        const _origCompleteModule = completeModule;
+        completeModule = function() {
+            const totalScore = window.lastCalculatedScore || 0;
+            _origCompleteModule({ totalScore: totalScore, detail: 'Evaluasi selesai, skor: ' + totalScore + '/100' });
+        };
+    </script>
+
+    <script>
+        // === ANTI-CHEAT: Tab Switch Detection ===
+        (function() {
+            let tabSwitchCount = 0;
+            let lastSwitchTime = 0;
+            let pageJustLoaded = true;
+            window.tabSwitchCount = 0;
+            
+            function recordSwitch(source) {
+                const now = Date.now();
+                if (now - lastSwitchTime < 1000) return; // Debounce 1 detik
+                if (pageJustLoaded) { pageJustLoaded = false; return; }
+                lastSwitchTime = now;
+                tabSwitchCount++;
+                window.tabSwitchCount = tabSwitchCount;
+                updateDisplay();
+            }
+            
+            function updateDisplay() {
+                const badge = document.getElementById('tabSwitchBadge');
+                const count = document.getElementById('tabSwitchCount');
+                if (badge && count) {
+                    count.innerText = tabSwitchCount;
+                    badge.classList.remove('hidden');
+                    if (tabSwitchCount >= 3) {
+                        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full border bg-red-600 text-white border-red-700';
+                    } else if (tabSwitchCount >= 1) {
+                        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full border bg-amber-500 text-white border-amber-600';
+                    }
+                }
+            }
+            
+            function showWarning() {
+                if (tabSwitchCount === 0) return;
+                if (tabSwitchCount === 1) {
+                    showToast('⚠️ Terdeteksi pindah tab/aplikasi! Guru akan melihat jumlah pelanggaran.', 'error');
+                } else if (tabSwitchCount === 3) {
+                    showToast('🚨 PERINGATAN: Sudah ' + tabSwitchCount + ' kali pindah tab! Ini akan dilaporkan ke guru.', 'error');
+                } else if (tabSwitchCount > 3) {
+                    showToast('⚠️ Pelanggaran ke-' + tabSwitchCount + '! Pertimbangkan untuk fokus di evaluasi.', 'error');
+                }
+            }
+            
+            // Page Visibility API (primary detection)
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    recordSwitch('visibility');
+                } else if (document.visibilityState === 'visible') {
+                    showWarning();
+                }
+            });
+            
+            // Window blur (secondary — catches clicking other apps)
+            window.addEventListener('blur', () => {
+                recordSwitch('blur');
+            });
+            
+            window.addEventListener('focus', () => {
+                showWarning();
+            });
+            
+            // Disable right-click di section evaluasi
+            document.addEventListener('contextmenu', (e) => {
+                if (e.target.closest('.quiz-item') || e.target.closest('#quizContainer')) {
+                    e.preventDefault();
+                    showToast('Right-click dinonaktifkan di section evaluasi.', 'info');
+                }
+            });
+            
+            // Disable copy di section evaluasi
+            document.addEventListener('copy', (e) => {
+                if (e.target.closest('.quiz-item') || e.target.closest('#quizContainer')) {
+                    e.preventDefault();
+                    showToast('Copy dinonaktifkan di section evaluasi.', 'info');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
