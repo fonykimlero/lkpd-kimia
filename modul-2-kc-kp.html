@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <script src="config.js"></script>
+    <script>
+        // Fallback: kalau config.js tidak ter-upload/ter-load, auto-submit nonaktif tanpa error
+        if (typeof GOOGLE_SCRIPT_URL === 'undefined') { var GOOGLE_SCRIPT_URL = ""; }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modul 2 — Tetapan Kc dan Kp</title>
@@ -349,7 +354,6 @@
  * ============================================================ */
 
 // === KONFIGURASI ===
-const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
 
 const MODULES = [
     { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
