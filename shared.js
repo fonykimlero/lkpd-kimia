@@ -5,7 +5,7 @@
  * ============================================================ */
 
 // === KONFIGURASI ===
-const GOOGLE_SCRIPT_URL = "";  // <-- PASTE URL DI SINI
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgjxcnMfEXBqxtFuvrnaKuNdh3mpTAcg1Ge2-b_2F-CoyUxPaIlcWn_a4ivF6AwLhU/exec";  // <-- PASTE URL DI SINI
 
 const MODULES = [
     { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
