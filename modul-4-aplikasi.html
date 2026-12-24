@@ -440,6 +440,60 @@ function getOverallProgress() {
 }
 
 // === AUTO-SUBMIT KE SPREADSHEET ===
+
+// === REKAP JAWABAN PER PERTANYAAN (dikirim ke sheet 'Jawaban') ===
+function collectAnswers(moduleId) {
+    const items = [];
+    // Modul 5: kuis formal (PG + essay ter-ID)
+    if (moduleId === 'm5') {
+        for (let i = 1; i <= 7; i++) {
+            const c = document.querySelector('input[name="soal' + i + '"]:checked');
+            if (c) {
+                const optText = (c.closest('label')?.innerText || '').replace(/\s+/g, ' ').trim();
+                items.push({ no: 'Q' + i, jenis: 'PG', jawaban: c.value + ' — ' + optText, benar: null });
+            }
+        }
+        for (let i = 8; i <= 10; i++) {
+            const t = document.getElementById('soal' + i);
+            if (t && t.value.trim() !== '') {
+                items.push({ no: 'Q' + i, jenis: 'Essay', jawaban: t.value.trim(), benar: null });
+            }
+        }
+        return items;
+    }
+    // Modul 1-4: semua textarea/answer-field terisi (label soal diambil dari elemen label sebelumnya)
+    document.querySelectorAll('textarea, input[type="text"], input[type="number"]').forEach(el => {
+        const v = (el.value || '').trim();
+        if (v === '') return;
+        // Cari label soal: label terdekat sebelum elemen ini dalam container yang sama
+        let labelText = '';
+        let node = el.closest('div');
+        while (node && !labelText) {
+            const prev = node.previousElementSibling;
+            const lbl = node.querySelector(':scope > label, :scope > p label, :scope > p');
+            if (lbl && lbl.textContent.trim() && !lbl.contains(el)) {
+                labelText = lbl.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+                if (labelText) break;
+            }
+            if (prev) {
+                const pl = prev.querySelector('label, p');
+                if (pl && pl.textContent.trim()) {
+                    labelText = pl.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+                    break;
+                }
+            }
+            node = node.parentElement;
+        }
+        if (!labelText) {
+            const ph = el.getAttribute('placeholder') || '';
+            labelText = ph ? '(' + ph.substring(0, 60) + ')' : 'Pertanyaan';
+        }
+        const idx = [...document.querySelectorAll('textarea, input[type="text"], input[type="number"]')].indexOf(el) + 1;
+        items.push({ no: 'F' + idx, jenis: 'Isian', soal: labelText, jawaban: v.substring(0, 500) });
+    });
+    return items;
+}
+
 async function submitToSpreadsheet(scoreData) {
     if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
         return { success: false, reason: "not_configured" };
@@ -459,7 +513,8 @@ async function submitToSpreadsheet(scoreData) {
         skorPG: scoreData.pgScore ?? 0,
         skorEssay: scoreData.essayScore ?? 0,
         skorTotal: scoreData.totalScore ?? 0,
-        detail: scoreData.detail ?? ''
+        detail: scoreData.detail ?? '',
+        jawaban: JSON.stringify(collectAnswers('m4') || [])
     };
     try {
         await fetch(GOOGLE_SCRIPT_URL, {
