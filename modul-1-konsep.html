@@ -8,583 +8,1319 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KimIero — LKPD Interaktif Kimia SMA</title>
-    
-    <!-- MathJax -->
+    <title>Modul 1 — Konsep Reaksi Dinamis</title>
     <script>
-      MathJax = {
-        tex: {
-          inlineMath:  [['$', '$'], ['\\(', '\\)']],
-          displayMath: [['$$', '$$'], ['\\[', '\\]']]
-        },
-        chtml: { scale: 1.0, matchFontHeight: false }
-      };
+      MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, chtml: { scale: 1.0, matchFontHeight: false } };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
-    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        chem: {
-                            50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6',
-                            600: '#0d9488', 700: '#0f766e', 900: '#134e4a',
-                        }
-                    }
-                }
-            }
-        }
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { chem: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',900:'#134e4a' } } } } };
     </script>
     <style>
         body { font-family: 'Inter', sans-serif; }
-        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        mjx-container { vertical-align: middle !important; line-height: 1 !important; padding: 0 0.05em !important; display: inline-block !important; color: #000 !important; font-weight: 600 !important; }
+        mjx-container[display="true"] { display: block !important; margin: 0.4em 0 !important; text-align: center; color: #000 !important; font-weight: 700 !important; }
+        mjx-container mjx-math mjx-mrow, mjx-container mjx-mi, mjx-container mjx-mn, mjx-container mjx-mo, mjx-container mjx-mtext { color: #000 !important; }
+        .math-line { line-height: 1.8 !important; }
+        .quiz-item, table, tr, thead, .keep-together { page-break-inside: avoid !important; break-inside: avoid !important; }
+        h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+        thead { display: table-header-group !important; }
+        @media print { body { background-color: white !important; color: #000 !important; } .no-print { display: none !important; } }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 to-chem-50 min-h-screen flex flex-col">
-
-    <!-- HEADER -->
-    <header class="bg-chem-600 text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-flask text-2xl text-chem-100"></i>
-                <div>
-                    <h1 class="text-lg font-bold leading-tight">KimIero</h1>
-                    <p class="text-xs text-chem-100">LKPD Interaktif Kimia SMA — Kurikulum Merdeka</p>
+<body data-module="m1" class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+                <i class="fa-solid fa-flask text-xl text-white/80"></i>
+                <div class="leading-tight">
+                    <p class="text-xs text-white/80">KimIero · Kesetimbangan Kimia</p>
+                    <p class="text-sm font-bold">Modul 1: Konsep Reaksi Dinamis</p>
                 </div>
-            </div>
-            <div id="headerUser" class="hidden text-right text-sm">
-                <span class="font-semibold" id="headerNama"></span>
-                <span class="text-chem-100 text-xs block" id="headerKelas"></span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs sm:text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <button onclick="logout()" class="text-xs sm:text-sm bg-rose-500/30 hover:bg-rose-500/50 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1" title="Keluar dari akun">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
             </div>
         </div>
     </header>
-
-    <main class="flex-grow max-w-5xl mx-auto px-4 py-8 w-full">
-        
-        <!-- LOGIN VIEW -->
-        <div id="loginView" class="animate-fade-in">
-            <div class="max-w-md mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
-                <div class="text-center mb-6">
-                    <div class="inline-flex items-center justify-center w-16 h-16 bg-chem-100 rounded-full mb-3">
-                        <i class="fa-solid fa-flask text-3xl text-chem-600"></i>
-                    </div>
-                    <h2 class="text-2xl font-bold text-slate-800">Selamat Datang!</h2>
-                    <p class="text-sm text-slate-600 mt-1">Login untuk mulai belajar Kimia</p>
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-rotate text-chem-500 mr-2"></i> KEGIATAN 1: Konsep Reaksi Dinamis</h2>
                 </div>
-
-                <form id="loginForm" class="space-y-4">
-                    <div>
-                        <label for="loginNama" class="block text-xs font-semibold text-slate-500 mb-1 ml-1">Nama Lengkap</label>
-                        <input type="text" id="loginNama" placeholder="Masukkan nama lengkap..." 
-                               class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:border-chem-500 focus:ring-2 focus:ring-chem-500 outline-none transition">
-                    </div>
+                <div class="p-6 md:p-8 space-y-6">
                     
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="loginKelas" class="block text-xs font-semibold text-slate-500 mb-1 ml-1">Kelas</label>
-                            <select id="loginKelas" 
-                                    class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:border-chem-500 focus:ring-2 focus:ring-chem-500 outline-none transition cursor-pointer">
-                                <option value="" disabled selected>Pilih...</option>
-                                <option value="11-7">11-7</option>
-                                <option value="11-8">11-8</option>
-                                <option value="11-9">11-9</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="loginAbsen" class="block text-xs font-semibold text-slate-500 mb-1 ml-1">No. Absen</label>
-                            <input type="number" id="loginAbsen" min="1" max="50" placeholder="01" 
-                                   class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:border-chem-500 focus:ring-2 focus:ring-chem-500 outline-none transition text-center font-semibold">
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <label for="loginNis" class="block text-xs font-semibold text-slate-500 mb-1 ml-1">
-                            NIS (Nomor Induk Siswa)
-                            <span class="text-slate-400 font-normal ml-1">— kode unik dari sekolah</span>
-                        </label>
-                        <input type="text" id="loginNis" placeholder="Contoh: 202411007" 
-                               class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:bg-white focus:border-chem-500 focus:ring-2 focus:ring-chem-500 outline-none transition font-mono">
-                        <p class="text-[10px] text-slate-500 mt-1 ml-1">NIS dipakai untuk verifikasi identitas. Jangan gunakan NIS teman lain.</p>
-                    </div>
-
-                    <div id="loginError" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-800 p-3 rounded-lg text-sm font-semibold whitespace-pre-line"></div>
-
-                    <button id="btnLogin" type="submit" class="w-full bg-chem-600 hover:bg-chem-700 text-white py-3 rounded-lg font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-right-to-bracket"></i> Mulai Belajar
-                    </button>
-                </form>
-
-                <div class="mt-6 pt-4 border-t border-slate-200 text-center">
-                    <p class="text-xs text-slate-500">
-                        <i class="fa-solid fa-shield-halved text-chem-500 mr-1"></i>
-                        Data kamu disimpan di perangkat ini. Tidak dibagikan ke pihak ketiga.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- DASHBOARD VIEW -->
-        <div id="dashboardView" class="hidden animate-fade-in">
-            
-            <!-- Welcome + Progress Bar -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4">
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-800">Halo, <span id="dashNama" class="text-chem-600"></span>! 👋</h2>
-                        <p class="text-sm text-slate-500 mt-1">
-                            Kelas <span id="dashKelas" class="font-semibold"></span> · 
-                            No. Absen <span id="dashAbsen" class="font-semibold"></span> · 
-                            NIS <span id="dashNis" class="font-mono text-xs"></span>
+                    <!-- FENOMENA -->
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-sky-900 mb-2"><i class="fa-solid fa-cloud-rain text-sky-500 mr-2"></i> Fenomena: Siklus Air — Proses yang Berjalan Dua Arah</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Coba pikirkan: air dalam gelas tertutup rapat <strong>tidak pernah habis</strong> meskipun terus menguap. Tarik napas di depan cermin — uap air muncul, lalu menghilang. Di alam, air laut menguap jadi awan, awan menjadi hujan, hujan kembali ke laut. Proses ini berlangsung terus-menerus, <strong>dua arah</strong>, tanpa pernah benar-benar berhenti.
                         </p>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Pertanyaan pemantik: <em>"Apakah reaksi kimia juga bisa berjalan dua arah seperti siklus air? Dan jika bisa, apakah ada titik di mana sistem menjadi 'stabil' meski reaksi tetap berlangsung?"</em>
+                        </p>
+                        <!-- SVG siklus air mini -->
+                        <div class="bg-white rounded-lg p-3 border border-sky-100 flex justify-center">
+                            <svg viewBox="0 0 400 130" class="w-full h-auto max-w-md" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Laut -->
+                                <path d="M 30 100 Q 80 95 130 100 Q 180 105 230 100 Q 280 95 330 100 Q 380 105 380 100 L 380 115 L 30 115 Z" fill="#0ea5e9" opacity="0.7"/>
+                                <text x="60" y="112" font-size="9" fill="#ffffff" font-weight="bold">LAUT</text>
+                                <!-- Matahari -->
+                                <circle cx="50" cy="30" r="12" fill="#fbbf24"/>
+                                <g stroke="#fbbf24" stroke-width="1.5">
+                                    <line x1="50" y1="10" x2="50" y2="15"/>
+                                    <line x1="50" y1="45" x2="50" y2="50"/>
+                                    <line x1="30" y1="30" x2="35" y2="30"/>
+                                    <line x1="65" y1="30" x2="70" y2="30"/>
+                                </g>
+                                <!-- Panah evaporasi ke atas -->
+                                <g stroke="#0284c7" stroke-width="1.5" fill="none" marker-end="url(#arr-up)">
+                                    <path d="M 80 95 Q 100 70 120 50"/>
+                                    <path d="M 130 95 Q 150 70 170 50"/>
+                                </g>
+                                <defs>
+                                    <marker id="arr-up" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                        <path d="M 0 0 L 6 3 L 0 6 Z" fill="#0284c7"/>
+                                    </marker>
+                                </defs>
+                                <!-- Awan -->
+                                <ellipse cx="160" cy="40" rx="35" ry="14" fill="#cbd5e1"/>
+                                <ellipse cx="180" cy="35" rx="25" ry="12" fill="#e2e8f0"/>
+                                <ellipse cx="220" cy="42" rx="30" ry="13" fill="#cbd5e1"/>
+                                <text x="190" y="44" font-size="9" fill="#475569" text-anchor="middle">AWAN</text>
+                                <!-- Hujan -->
+                                <g stroke="#0ea5e9" stroke-width="1">
+                                    <line x1="160" y1="55" x2="158" y2="70"/>
+                                    <line x1="170" y1="55" x2="168" y2="70"/>
+                                    <line x1="180" y1="55" x2="178" y2="70"/>
+                                    <line x1="190" y1="55" x2="188" y2="70"/>
+                                    <line x1="200" y1="55" x2="198" y2="70"/>
+                                    <line x1="210" y1="55" x2="208" y2="70"/>
+                                    <line x1="220" y1="55" x2="218" y2="70"/>
+                                </g>
+                                <!-- Panah hujan turun -->
+                                <g stroke="#0284c7" stroke-width="1.5" fill="none" marker-end="url(#arr-down)">
+                                    <path d="M 230 75 Q 250 85 270 95"/>
+                                </g>
+                                <defs>
+                                    <marker id="arr-down" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                        <path d="M 0 0 L 6 3 L 0 6 Z" fill="#0284c7"/>
+                                    </marker>
+                                </defs>
+                                <!-- Label siklus -->
+                                <text x="100" y="80" font-size="9" fill="#0284c7" font-weight="bold">menguap</text>
+                                <text x="245" y="90" font-size="9" fill="#0284c7" font-weight="bold">hujan</text>
+                                <!-- Caption -->
+                                <text x="200" y="127" font-size="9" fill="#475569" text-anchor="middle" font-style="italic">Siklus air: contoh proses alami yang berjalan dua arah terus-menerus</text>
+                            </svg>
+                        </div>
                     </div>
-                    <button onclick="logout()" class="text-sm text-rose-600 hover:text-rose-700 font-semibold border border-rose-200 hover:border-rose-300 px-3 py-1.5 rounded-lg transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-                    </button>
-                </div>
-                
-                <div>
-                    <div class="flex justify-between items-center mb-1">
-                        <span class="text-xs font-semibold text-slate-700">Topik: Kesetimbangan Kimia</span>
-                        <span class="text-xs font-bold text-chem-700"><span id="progressCompleted">0</span> dari <span id="progressTotal">5</span> modul selesai</span>
-                    </div>
-                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                        <div id="progressBar" class="bg-chem-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1"><span id="progressPercent">0</span>% — <span id="progressMessage">Mulai dari Modul 1!</span></p>
-                </div>
-            </div>
 
-            <h3 class="text-lg font-bold text-slate-800 mb-3"><i class="fa-solid fa-layer-group text-chem-500 mr-2"></i> Daftar Modul LKPD</h3>
-            <div id="moduleList" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+                    <!-- PREDIKSI -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-base font-bold text-amber-900 mb-2"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> Prediksi</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Sebelum kamu menjalankan simulasi tumbukan molekul di bawah, bayangkan reaksi <span class="font-mono">$H_{2(g)} + I_{2(g)} \rightleftharpoons 2HI_{(g)}$</span> dimulai dengan <strong>10 molekul H₂</strong> dan <strong>10 molekul I₂</strong>, tanpa HI sama sekali.
+                        </p>
+                        <label class="block text-xs font-semibold text-amber-800 mb-1">Tuliskan prediksimu (tidak dinilai benar/salah — untuk membandingkan dengan hasil simulasi nanti):</label>
+                        <textarea class="w-full p-3 border border-amber-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-400 outline-none transition resize-none" rows="3" placeholder="Contoh: Saya pikir jumlah H₂ akan terus berkurang sampai habis... atau mungkin berhenti di tengah... HI akan terbentuk perlahan..."></textarea>
+                    </div>
 
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-                <h3 class="text-lg font-bold text-slate-800 mb-3"><i class="fa-solid fa-trophy text-amber-500 mr-2"></i> Badge Pencapaian</h3>
-                <div id="badgeList" class="flex flex-wrap gap-3"></div>
-                <p class="text-xs text-slate-500 mt-3 italic">Selesaikan modul untuk membuka badge. Kumpulkan semua 5 badge untuk menjadi "Master Kesetimbangan Kimia"!</p>
+                    <!-- SIMULASI -->
+                    <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-atom text-amber-500 mr-2"></i> Eksplorasi Visual: Simulasi Tumbukan Molekul</h3>
+                    <p class="text-sm text-slate-700 mb-4 bg-amber-50 p-3 rounded-lg border border-amber-200">
+                        <strong>Tugas 1:</strong> Amati molekul-molekul reaktan dan produk yang bergerak dan saling bertumbukan dalam wadah reaksi. Perhatikan bagaimana konsentrasi tiap zat berubah hingga mencapai keadaan setimbang. Kamu bisa pilih skenario awal, atur kecepatan, dan menjeda animasi kapan saja.
+                    </p>
+
+                    <!-- Simulasi Partikel -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 no-print keep-together">
+                        <!-- Canvas partikel -->
+                        <div class="bg-white rounded-lg border border-slate-200 overflow-hidden mb-3">
+                            <canvas id="particleCanvas" width="600" height="280" class="w-full h-auto block" style="max-width: 100%; background: #f8fafc;"></canvas>
+                        </div>
+
+                        <!-- Counter real-time -->
+                        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-2">
+                                <div class="text-xs text-blue-700 font-semibold">H₂ (reaktan)</div>
+                                <div id="countH2" class="text-2xl font-bold text-blue-800">10</div>
+                                <div class="text-[10px] text-blue-500">molekul</div>
+                            </div>
+                            <div class="bg-purple-50 border border-purple-200 rounded-lg p-2">
+                                <div class="text-xs text-purple-700 font-semibold">I₂ (reaktan)</div>
+                                <div id="countI2" class="text-2xl font-bold text-purple-800">10</div>
+                                <div class="text-[10px] text-purple-500">molekul</div>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 rounded-lg p-2">
+                                <div class="text-xs text-rose-700 font-semibold">HI (produk)</div>
+                                <div id="countHI" class="text-2xl font-bold text-rose-800">0</div>
+                                <div class="text-[10px] text-rose-500">molekul</div>
+                            </div>
+                        </div>
+
+                        <!-- Laju dan Status -->
+                        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2">
+                                <div class="text-xs text-emerald-700 font-semibold">Laju Maju</div>
+                                <div id="rateFwd" class="text-lg font-bold text-emerald-800">0 /s</div>
+                            </div>
+                            <div class="bg-orange-50 border border-orange-200 rounded-lg p-2">
+                                <div class="text-xs text-orange-700 font-semibold">Laju Balik</div>
+                                <div id="rateBwd" class="text-lg font-bold text-orange-800">0 /s</div>
+                            </div>
+                            <div id="eqStatus" class="bg-slate-100 border border-slate-300 rounded-lg p-2 flex flex-col justify-center">
+                                <div class="text-xs text-slate-700 font-semibold">Status</div>
+                                <div class="text-sm font-bold text-slate-700">Belum mulai</div>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol -->
+                        <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                            <div class="flex gap-2 flex-wrap justify-center">
+                                <button id="btnPlayParticle" onclick="toggleParticleSim()" class="bg-chem-600 hover:bg-chem-700 text-white px-4 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-play"></i> <span id="playParticleLabel">Mulai</span>
+                                </button>
+                                <button onclick="resetParticleSim()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset
+                                </button>
+                                <button onclick="ambilScreenshot()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" title="Simpan kondisi simulasi saat ini sebagai gambar PNG">
+                                    <i class="fa-solid fa-camera"></i> Screenshot
+                                </button>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3 items-center">
+                                <div class="flex flex-col">
+                                    <label class="text-[10px] font-semibold text-slate-600 mb-0.5">Skenario awal:</label>
+                                    <select id="presetSelect" onchange="changePreset()" class="text-xs p-1.5 border border-slate-300 rounded bg-white">
+                                        <option value="standard">Standar: 10 H₂ + 10 I₂</option>
+                                        <option value="productOnly">Hanya Produk: 20 HI</option>
+                                        <option value="mixture">Campuran: 5 H₂ + 5 I₂ + 10 HI</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-[10px] font-semibold text-slate-600 mb-0.5">Kecepatan:</label>
+                                    <select id="speedSelect" onchange="changeSpeed()" class="text-xs p-1.5 border border-slate-300 rounded bg-white">
+                                        <option value="0.5">Lambat</option>
+                                        <option value="1" selected>Normal</option>
+                                        <option value="2">Cepat</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legenda -->
+                        <div class="flex flex-wrap justify-center gap-3 mt-3 text-xs text-slate-600">
+                            <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-blue-500"></span> H₂ (biru)</span>
+                            <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-purple-600"></span> I₂ (ungu)</span>
+                            <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-rose-500"></span> HI (merah)</span>
+                            <span class="text-slate-400">|</span>
+                            <span class="text-slate-500 italic">Saat H₂ + I₂ tumbukan → 2 HI (reaksi maju). Saat 2 HI tumbukan → H₂ + I₂ (reaksi balik).</span>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Pertanyaan Inkuiri -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-clipboard-question text-chem-500 mr-2"></i> Pertanyaan Inkuiri</h3>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Berdasarkan simulasi tumbukan molekul di atas, apakah <strong>jumlah molekul</strong> tiap jenis (H₂, I₂, HI) berubah dari awal hingga akhir? Apakah jumlahnya akhirnya stabil?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Setelah sistem mencapai kesetimbangan, apakah <strong>tumbukan molekul</strong> berhenti? Apa yang sebenarnya terjadi pada level molekuler?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">3. Bandingkan nilai <strong>Laju Maju</strong> dan <strong>Laju Balik</strong> saat sistem sudah setimbang. Apa hubungan kedua laju tersebut?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                            <div class="bg-chem-50 p-5 rounded-xl border border-chem-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-chem-900 mb-2">4. Kesimpulan: Berdasarkan simulasi tumbukan molekul ini, jelaskan apa yang dimaksud dengan reaksi reversibel dan kesetimbangan dinamis v<sub>maju</sub> = v<sub>balik</sub>!</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Tuliskan kesimpulanmu..."></textarea>
+                            </div>
+                            <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-200 shadow-sm">
+                                <label class="block text-sm font-semibold text-indigo-900 mb-2">5. Coba ubah skenario awal menjadi <strong>"Hanya Produk: 20 HI"</strong> (tidak ada H₂ dan I₂ di awal). Jalankan simulasi. Apakah sistem tetap mencapai kesetimbangan? Bandingkan dengan skenario standar — apa kesimpulanmu tentang arah tercapainya kesetimbangan?</label>
+                                <textarea class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="3" placeholder="Jawabanmu..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Grafik Konsentrasi vs Waktu -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-chart-line text-indigo-500 mr-2"></i> Visualisasi Kurva Konsentrasi vs Waktu (Interaktif)</h3>
+                        <p class="text-sm text-slate-700 mb-4 bg-indigo-50 p-3 rounded-lg border border-indigo-200">
+                            Bayangkan reaksi $H_{2(g)} + I_{2(g)} \rightleftharpoons 2HI_{(g)}$ dimulai dengan hanya reaktan (H₂ dan I₂) masing-masing 1.0 M. Tekan tombol <strong>Play</strong> atau geser slider waktu untuk melihat bagaimana konsentrasi berubah hingga mencapai kesetimbangan.
+                        </p>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm keep-together">
+                            <!-- Canvas chart (lebih ramah html2canvas daripada SVG) -->
+                            <canvas id="konsentrasiChart" width="600" height="320" class="w-full h-auto" style="max-width: 100%;"></canvas>
+                            
+                            <!-- Kontrol animasi -->
+                            <div class="mt-3 flex flex-col sm:flex-row items-center gap-3 no-print">
+                                <button id="btnPlayKurva" onclick="toggleKurvaAnim()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-play"></i> <span id="playLabel">Play</span>
+                                </button>
+                                <div class="flex-grow w-full">
+                                    <label class="text-xs font-semibold text-slate-600 mb-1 block">Geser untuk simulasikan waktu reaksi:</label>
+                                    <input type="range" id="sliderWaktuKurva" min="0" max="100" value="0" oninput="updateKurva(this.value)" class="w-full accent-indigo-600 cursor-pointer">
+                                    <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                        <span>t = 0 (awal)</span>
+                                        <span>t_setimbang</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Status indikator -->
+                            <div id="statusKurva" class="text-xs text-center mt-2 font-semibold text-slate-600 bg-slate-50 py-1.5 rounded">Status: Sistem pada t = 0 (belum ada produk terbentuk)</div>
+                            
+                            <!-- Legenda -->
+                            <div class="flex flex-wrap justify-center gap-3 mt-2 text-xs">
+                                <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-blue-600"></span> [H₂], [I₂] (reaktan)</span>
+                                <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-red-600"></span> [HI] (produk)</span>
+                                <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-teal-600 border-dashed"></span> Garis kesetimbangan</span>
+                            </div>
+
+                            <!-- Pertanyaan inkuiri grafik -->
+                            <div class="mt-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2"><i class="fa-solid fa-clipboard-question text-chem-500 mr-1"></i>Berdasarkan grafik di atas, jawab pertanyaan berikut:</label>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">a. Pada titik mana (t₁, t₂, atau t_setimbang) keadaan setimbang tercapai? Bagaimana kamu tahu?</label>
+                                        <textarea class="w-full p-2 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">b. Setelah keadaan setimbang tercapai, apakah reaksi berhenti? Apa yang sebenarnya terjadi pada level molekuler?</label>
+                                        <textarea class="w-full p-2 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-chem-500 outline-none transition resize-none" rows="2" placeholder="Jawabanmu..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KONSEP -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 shadow-sm keep-together">
+                        <h3 class="text-lg font-bold text-emerald-900 mb-3"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Konsep Kunci</h3>
+                        <div class="space-y-3 text-sm text-slate-700">
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p><strong class="text-emerald-800">Reaksi Reversibel</strong> — reaksi yang dapat berlangsung dua arah (maju dan balik), ditandai dengan tanda $\rightleftharpoons$. Reaktan membentuk produk (reaksi maju), produk dapat terurai kembali jadi reaktan (reaksi balik).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p><strong class="text-emerald-800">Kesetimbangan Dinamis</strong> — keadaan saat <strong>$v_{maju} = v_{balik}$</strong>. Konsentrasi zat-zat tidak berubah (terlihat stabil), tetapi reaksi sebenarnya <em>tidak berhenti</em> — tumbukan molekul terus terjadi di kedua arah dengan laju yang sama.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                <p><strong class="text-emerald-800">Bukti dari Simulasi:</strong> kamu lihat sendiri di simulasi — saat sistem setimbang, jumlah molekul H₂, I₂, HI tidak berubah, tetapi <strong>Laju Maju = Laju Balik</strong> (bukan nol). Ini kesetimbangan dinamis, bukan reaksi yang berhenti.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KESIMPULAN -->
+                    <div class="bg-chem-50 border border-chem-300 rounded-xl p-5 shadow-sm">
+                        <h3 class="text-lg font-bold text-chem-900 mb-2"><i class="fa-solid fa-flag-checkered text-chem-600 mr-2"></i> Kesimpulan</h3>
+                        <p class="text-sm text-slate-700 mb-3">
+                            Berdasarkan fenomena, prediksi, simulasi, dan konsep di atas — tuliskan kesimpulanmu tentang reaksi reversibel dan kesetimbangan dinamis. <strong>Bandingkan dengan prediksimu di awal</strong>: apa yang sesuai? Apa yang berbeda dari dugaanmu?
+                        </p>
+                        <textarea class="w-full p-3 border border-chem-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-chem-500 outline-none transition resize-none" rows="4" placeholder="Kesimpulanku: Reaksi reversibel adalah ... Kesetimbangan dinamis terjadi saat ... Prediksiku tadi [sesuai/berbeda] dengan hasil simulasi karena ..."></textarea>
+                    </div>
+
+                </div>
             </div>
         </div>
     </main>
-
-    <footer class="bg-slate-800 text-slate-400 py-4 text-center text-xs">
-        <p>KimIero LKPD — Kurikulum Merdeka Fase F Kimia SMA</p>
-        <p class="mt-0.5">Dibuat dengan HTML5 + Tailwind CSS + MathJax</p>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <a href="index.html" class="text-sm text-slate-600 hover:text-slate-800 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button id="btnComplete" onclick="completeModule()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition active:scale-95 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesai dan Kembali
+                </button>
+            </div>
+        </div>
     </footer>
 
-    <!-- Inline shared.js (user-aware progress tracking) -->
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2"></h3>
+            <p id="modalMsg" class="text-slate-600 text-sm mb-6 whitespace-pre-line"></p>
+            <button onclick="closeModal()" class="w-full bg-chem-600 text-white py-2 rounded-lg font-semibold hover:bg-chem-700 transition">Tutup</button>
+        </div>
+    </div>
+
     <script>
-        // === KONFIGURASI ===
+/* ============================================================
+ * shared.js — KimIero Mini-LMS
+ * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
+ * Dipakai oleh: index.html + 5 modul HTML
+ * ============================================================ */
 
-        const MODULES = [
-            { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
-            { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
-            { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
-            { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
-            { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
-        ];
+// === KONFIGURASI ===
 
-        const STORAGE_USER_KEY = 'kimiero_user';
+const MODULES = [
+    { id: 'm1', code: 'modul-1-konsep.html',     name: 'Konsep Reaksi Dinamis',     icon: 'fa-atom',           color: 'blue'   },
+    { id: 'm2', code: 'modul-2-kc-kp.html',       name: 'Tetapan Kc & Kp',           icon: 'fa-calculator',     color: 'teal'   },
+    { id: 'm3', code: 'modul-3-chatelier.html',   name: 'Asas Le Chatelier',         icon: 'fa-scale-balanced', color: 'orange' },
+    { id: 'm4', code: 'modul-4-aplikasi.html',    name: 'Aplikasi di Dunia Nyata',   icon: 'fa-industry',       color: 'purple' },
+    { id: 'm5', code: 'modul-5-evaluasi.html',    name: 'Evaluasi & Refleksi',       icon: 'fa-clipboard-check',color: 'rose'   }
+];
 
-        function login(nama, kelas, absen, nis) {
-            const user = { nama: nama.trim(), kelas: kelas.trim(), absen: absen.trim(), nis: nis.trim(), loginAt: new Date().toISOString() };
-            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
-            return user;
-        }
+// === AUTH ===
+const STORAGE_USER_KEY = 'kimiero_user';
 
-        function logout() {
-            localStorage.removeItem(STORAGE_USER_KEY);
-            window.location.href = 'index.html';
-        }
+function login(nama, kelas, absen, nis) {
+    const user = {
+        nama: nama.trim(),
+        kelas: kelas.trim(),
+        absen: absen.trim(),
+        nis: nis.trim(),
+        loginAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    return user;
+}
 
-        function getCurrentUser() {
-            try {
-                const raw = localStorage.getItem(STORAGE_USER_KEY);
-                if (!raw) return null;
-                return JSON.parse(raw);
-            } catch (e) { return null; }
-        }
+function logout() {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    window.location.href = 'index.html';
+}
 
-        function isLoggedIn() { return getCurrentUser() !== null; }
+function getCurrentUser() {
+    try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
 
-        function requireLogin() {
-            if (!isLoggedIn()) {
-                alert('Kamu harus login dulu untuk mengakses modul.');
-                window.location.href = 'index.html';
-                return false;
-            }
-            return true;
-        }
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
 
-        // === PROGRESS TRACKING (USER-AWARE) ===
-        const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
-        const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
+function requireLogin() {
+    if (!isLoggedIn()) {
+        alert('Kamu harus login dulu untuk mengakses modul.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}
 
-        function getProgressKey(moduleId) {
-            const user = getCurrentUser();
-            if (!user || !user.nis) return null;
-            return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
-        }
+// === PROGRESS TRACKING (USER-AWARE) ===
+// Key sekarang include NIS user supaya progress tidak bocor antar akun
+const STORAGE_PROGRESS_PREFIX = 'kimiero_progress_';
+const STORAGE_INPUT_PREFIX = 'kimiero_inputs_';
 
-        function getInputKey(moduleId) {
-            const user = getCurrentUser();
-            if (!user || !user.nis) return null;
-            return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
-        }
+function getProgressKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_PROGRESS_PREFIX + user.nis + '_' + moduleId;
+}
 
-        function getModuleProgress(moduleId) {
-            const key = getProgressKey(moduleId);
-            if (!key) return null;
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return null;
-                return JSON.parse(raw);
-            } catch (e) { return null; }
-        }
+function getInputKey(moduleId) {
+    const user = getCurrentUser();
+    if (!user || !user.nis) return null;
+    return STORAGE_INPUT_PREFIX + user.nis + '_' + moduleId;
+}
 
-        function isModuleCompleted(moduleId) {
-            const p = getModuleProgress(moduleId);
-            return p && p.completed === true;
-        }
+function getModuleProgress(moduleId) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) { return null; }
+}
 
-        function isModuleUnlocked(moduleId) {
-            if (moduleId === 'm1') return true;
-            const idx = MODULES.findIndex(m => m.id === moduleId);
-            if (idx <= 0) return true;
-            const prevModule = MODULES[idx - 1];
-            return isModuleCompleted(prevModule.id);
-        }
+function isModuleCompleted(moduleId) {
+    const p = getModuleProgress(moduleId);
+    return p && p.completed === true;
+}
 
-        function markModuleComplete(moduleId, scoreData, badgeEarned) {
-            const key = getProgressKey(moduleId);
-            if (!key) return null;
-            const progress = {
-                completed: true,
-                score: scoreData?.totalScore ?? null,
-                pgScore: scoreData?.pgScore ?? null,
-                essayScore: scoreData?.essayScore ?? null,
-                detail: scoreData?.detail ?? '',
+function isModuleUnlocked(moduleId) {
+    if (moduleId === 'm1') return true;
+    const idx = MODULES.findIndex(m => m.id === moduleId);
+    if (idx <= 0) return true;
+    const prevModule = MODULES[idx - 1];
+    return isModuleCompleted(prevModule.id);
+}
+
+function markModuleComplete(moduleId, scoreData, badgeEarned) {
+    const key = getProgressKey(moduleId);
+    if (!key) return null;
+    const progress = {
+        completed: true,
+        score: scoreData?.totalScore ?? null,
+        pgScore: scoreData?.pgScore ?? null,
+        essayScore: scoreData?.essayScore ?? null,
+        detail: scoreData?.detail ?? '',
                 badgeEarned: badgeEarned !== false,
-                completedAt: new Date().toISOString()
-            };
-            localStorage.setItem(key, JSON.stringify(progress));
-            return progress;
-        }
+        completedAt: new Date().toISOString()
+    };
+    localStorage.setItem(key, JSON.stringify(progress));
+    return progress;
+}
 
         function isModuleBadgeEarned(moduleId) {
             const p = getModuleProgress(moduleId);
             return p && p.badgeEarned === true;
         }
 
-        function getOverallProgress() {
-            const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
-            return {
-                completed: completed,
-                total: MODULES.length,
-                percentage: Math.round(completed / MODULES.length * 100)
-            };
-        }
+function getOverallProgress() {
+    const completed = MODULES.filter(m => isModuleCompleted(m.id)).length;
+    return {
+        completed: completed,
+        total: MODULES.length,
+        percentage: Math.round(completed / MODULES.length * 100)
+    };
+}
 
-        // === AUTO-SUBMIT KE SPREADSHEET ===
-        async function submitToSpreadsheet(scoreData) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
-                return { success: false, reason: "not_configured" };
-            }
-            const user = getCurrentUser();
-            if (!user) return { success: false, reason: "not_logged_in" };
-            const payload = {
-                waktu: new Date().toLocaleString('id-ID'),
-                nama: user.nama, kelas: user.kelas, absen: user.absen, nis: user.nis,
-                modul: scoreData.moduleId, modulNama: scoreData.moduleName,
-                skorPG: scoreData.pgScore ?? 0, skorEssay: scoreData.essayScore ?? 0,
-                skorTotal: scoreData.totalScore ?? 0, detail: scoreData.detail ?? ''
-            };
-            try {
-                await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST', mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(payload).toString()
-                });
-                return { success: true };
-            } catch (err) {
-                console.error('Submit error:', err);
-                return { success: false, reason: "network_error", error: err.message };
+// === AUTO-SUBMIT KE SPREADSHEET ===
+
+// === REKAP JAWABAN PER PERTANYAAN (dikirim ke sheet 'Jawaban') ===
+function collectAnswers(moduleId) {
+    const items = [];
+    // Modul 5: kuis formal (PG + essay ter-ID)
+    if (moduleId === 'm5') {
+        for (let i = 1; i <= 7; i++) {
+            const c = document.querySelector('input[name="soal' + i + '"]:checked');
+            if (c) {
+                const optText = (c.closest('label')?.innerText || '').replace(/\s+/g, ' ').trim();
+                items.push({ no: 'Q' + i, jenis: 'PG', jawaban: c.value + ' — ' + optText, benar: null });
             }
         }
-
-        // === AUTO-SAVE INPUT (USER-AWARE) ===
-        function saveModuleInputs(moduleId) {
-            const key = getInputKey(moduleId);
-            if (!key) return;
-            const data = {};
-            document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
-                const id = el.id || el.name;
-                if (!id) return;
-                if (el.type === 'radio') {
-                    if (el.checked) data['radio_' + el.name] = el.value;
-                    return;
+        for (let i = 8; i <= 10; i++) {
+            const t = document.getElementById('soal' + i);
+            if (t && t.value.trim() !== '') {
+                items.push({ no: 'Q' + i, jenis: 'Essay', jawaban: t.value.trim(), benar: null });
+            }
+        }
+        return items;
+    }
+    // Modul 1-4: semua textarea/answer-field terisi (label soal diambil dari elemen label sebelumnya)
+    document.querySelectorAll('textarea, input[type="text"], input[type="number"]').forEach(el => {
+        const v = (el.value || '').trim();
+        if (v === '') return;
+        // Cari label soal: label terdekat sebelum elemen ini dalam container yang sama
+        let labelText = '';
+        let node = el.closest('div');
+        while (node && !labelText) {
+            const prev = node.previousElementSibling;
+            const lbl = node.querySelector(':scope > label, :scope > p label, :scope > p');
+            if (lbl && lbl.textContent.trim() && !lbl.contains(el)) {
+                labelText = lbl.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+                if (labelText) break;
+            }
+            if (prev) {
+                const pl = prev.querySelector('label, p');
+                if (pl && pl.textContent.trim()) {
+                    labelText = pl.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+                    break;
                 }
-                if (el.type === 'checkbox') {
-                    const cbKey = 'cb_' + (el.id || el.name);
-                    data[cbKey] = el.checked;
-                    return;
-                }
-                data[id] = el.value;
-            });
-            localStorage.setItem(key, JSON.stringify(data));
+            }
+            node = node.parentElement;
         }
-
-        function restoreModuleInputs(moduleId) {
-            const key = getInputKey(moduleId);
-            if (!key) return false;
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return false;
-                const data = JSON.parse(raw);
-                let count = 0;
-                document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
-                    const id = el.id || el.name;
-                    if (!id) return;
-                    if (el.type === 'radio') {
-                        const rk = 'radio_' + el.name;
-                        if (data[rk] !== undefined && el.value === data[rk]) { el.checked = true; count++; }
-                        return;
-                    }
-                    if (el.type === 'checkbox') return;
-                    if (data[id] !== undefined && data[id] !== '') { el.value = data[id]; count++; }
-                });
-                document.querySelectorAll('input[type="checkbox"]').forEach(el => {
-                    const cbKey = 'cb_' + (el.id || el.name);
-                    if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
-                });
-                return count > 0;
-            } catch (e) { return false; }
+        if (!labelText) {
+            const ph = el.getAttribute('placeholder') || '';
+            labelText = ph ? '(' + ph.substring(0, 60) + ')' : 'Pertanyaan';
         }
+        const idx = [...document.querySelectorAll('textarea, input[type="text"], input[type="number"]')].indexOf(el) + 1;
+        items.push({ no: 'F' + idx, jenis: 'Isian', soal: labelText, jawaban: v.substring(0, 500) });
+    });
+    return items;
+}
 
-        // === HELPER UI ===
-        function showToast(message, type = 'success') {
-            const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-blue-600' };
-            const toast = document.createElement('div');
-            toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
-            toast.innerHTML = message;
-            document.body.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.remove('opacity-0', 'translate-y-2');
-                toast.classList.add('opacity-100', 'translate-y-0');
-            }, 10);
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 2500);
-        }
-
-        // === INIT: Pasang auto-save listener di modul pages ===
-        window.addEventListener('DOMContentLoaded', () => {
-            const body = document.body;
-            const moduleId = body?.dataset?.module;
-            if (!moduleId) return;
-            if (!requireLogin()) return;
-            const restored = restoreModuleInputs(moduleId);
-            if (restored) setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
-            document.addEventListener('input', (e) => { if (e.target.matches('input, textarea, select')) saveModuleInputs(moduleId); });
-            document.addEventListener('change', (e) => { if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) saveModuleInputs(moduleId); });
+async function submitToSpreadsheet(scoreData) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+        return { success: false, reason: "not_configured" };
+    }
+    const user = getCurrentUser();
+    if (!user) {
+        return { success: false, reason: "not_logged_in" };
+    }
+    const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama: user.nama,
+        kelas: user.kelas,
+        absen: user.absen,
+        nis: user.nis,
+        modul: scoreData.moduleId,
+        modulNama: scoreData.moduleName,
+        skorPG: scoreData.pgScore ?? 0,
+        skorEssay: scoreData.essayScore ?? 0,
+        skorTotal: scoreData.totalScore ?? 0,
+        detail: scoreData.detail ?? '',
+        jawaban: JSON.stringify(collectAnswers('m1') || [])
+    };
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(payload).toString()
         });
-    </script>
+        return { success: true };
+    } catch (err) {
+        console.error('Submit error:', err);
+        return { success: false, reason: "network_error", error: err.message };
+    }
+}
 
-    <!-- Inline index.html scripts (renderPage, login handler, etc) -->
-    <script>
-        function renderPage() {
-            const user = getCurrentUser();
-            if (user) showDashboard(user);
-            else showLogin();
+// === AUTO-SAVE INPUT (USER-AWARE) ===
+function saveModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return;
+    const data = {};
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+        const id = el.id || el.name;
+        if (!id) return;
+        if (el.type === 'radio') {
+            if (el.checked) data['radio_' + el.name] = el.value;
+            return;
         }
-
-        function showLogin() {
-            document.getElementById('loginView').classList.remove('hidden');
-            document.getElementById('dashboardView').classList.add('hidden');
-            document.getElementById('headerUser').classList.add('hidden');
+        if (el.type === 'checkbox') {
+            const cbKey = 'cb_' + (el.id || el.name);
+            data[cbKey] = el.checked;
+            return;
         }
+        data[id] = el.value;
+    });
+    localStorage.setItem(key, JSON.stringify(data));
+}
 
-        function showDashboard(user) {
-            document.getElementById('loginView').classList.add('hidden');
-            document.getElementById('dashboardView').classList.remove('hidden');
-            document.getElementById('headerUser').classList.remove('hidden');
-            document.getElementById('headerNama').innerText = user.nama;
-            document.getElementById('headerKelas').innerText = `Kelas ${user.kelas} · No. ${user.absen}`;
-            document.getElementById('dashNama').innerText = user.nama;
-            document.getElementById('dashKelas').innerText = user.kelas;
-            document.getElementById('dashAbsen').innerText = user.absen;
-            document.getElementById('dashNis').innerText = user.nis;
-            renderModules();
-            renderBadges();
-            renderProgress();
-        }
-
-        function renderModules() {
-            const container = document.getElementById('moduleList');
-            container.innerHTML = '';
-            const colorMap = {
-                blue:   { bg: 'bg-blue-50',    border: 'border-blue-200',    text: 'text-blue-700',    btn: 'bg-blue-600 hover:bg-blue-700' },
-                teal:   { bg: 'bg-chem-50',    border: 'border-chem-200',    text: 'text-chem-700',    btn: 'bg-chem-600 hover:bg-chem-700' },
-                orange: { bg: 'bg-orange-50',  border: 'border-orange-200',  text: 'text-orange-700',  btn: 'bg-orange-600 hover:bg-orange-700' },
-                purple: { bg: 'bg-purple-50',  border: 'border-purple-200',  text: 'text-purple-700',  btn: 'bg-purple-600 hover:bg-purple-700' },
-                rose:   { bg: 'bg-rose-50',    border: 'border-rose-200',    text: 'text-rose-700',    btn: 'bg-rose-600 hover:bg-rose-700' }
-            };
-            MODULES.forEach((m, idx) => {
-                const unlocked = isModuleUnlocked(m.id);
-                const completed = isModuleCompleted(m.id);
-                const progress = getModuleProgress(m.id);
-                const c = colorMap[m.color] || colorMap.teal;
-                const earned = isModuleBadgeEarned(m.id);
-                const statusBadge = completed 
-                    ? (earned 
-                        ? `<span class="text-xs font-bold ${c.text} bg-white px-2 py-0.5 rounded-full border ${c.border}"><i class="fa-solid fa-medal mr-1"></i>Selesai + Badge</span>`
-                        : `<span class="text-xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-300"><i class="fa-solid fa-check mr-1"></i>Selesai (tanpa badge)</span>`)
-                    : unlocked 
-                        ? `<span class="text-xs font-semibold text-slate-600 bg-white px-2 py-0.5 rounded-full border border-slate-200"><i class="fa-solid fa-play mr-1"></i>Belum dimulai</span>`
-                        : `<span class="text-xs font-semibold text-slate-400 bg-white px-2 py-0.5 rounded-full border border-slate-200"><i class="fa-solid fa-lock mr-1"></i>Terkunci</span>`;
-                const scoreLine = (progress && progress.score !== null)
-                    ? `<p class="text-xs text-slate-500 mt-1">Skor: <span class="font-bold ${c.text}">${progress.score}</span></p>`
-                    : '';
-                const button = unlocked
-                    ? `<a href="${m.code}" class="inline-flex items-center gap-1 ${c.btn} text-white px-4 py-2 rounded-lg font-semibold text-sm transition mt-3">
-                         ${completed ? '<i class="fa-solid fa-rotate-right"></i> Buka Ulang' : '<i class="fa-solid fa-play"></i> Mulai Modul'}
-                       </a>`
-                    : `<span class="inline-flex items-center gap-1 bg-slate-200 text-slate-400 px-4 py-2 rounded-lg font-semibold text-sm mt-3 cursor-not-allowed">
-                         <i class="fa-solid fa-lock"></i> Selesaikan Modul ${idx} dulu
-                       </span>`;
-                const card = document.createElement('div');
-                card.className = `${c.bg} ${c.border} border-2 rounded-2xl p-5 shadow-sm transition ${unlocked ? 'hover:shadow-md' : 'opacity-60'}`;
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center ${c.text}">
-                                <i class="fa-solid ${m.icon} text-lg"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500 font-semibold">Modul ${idx + 1}</p>
-                                <h4 class="font-bold text-slate-800 leading-tight">${m.name}</h4>
-                            </div>
-                        </div>
-                        ${statusBadge}
-                    </div>
-                    ${scoreLine}
-                    ${button}
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function renderBadges() {
-            const container = document.getElementById('badgeList');
-            container.innerHTML = '';
-            MODULES.forEach((m, idx) => {
-                const completed = isModuleCompleted(m.id);
-                const earned = isModuleBadgeEarned(m.id);
-                const badge = document.createElement('div');
-                if (earned) {
-                    badge.className = 'flex flex-col items-center gap-1 bg-gradient-to-br from-amber-100 to-amber-200 border-2 border-amber-400 rounded-xl p-3 w-20';
-                } else if (completed) {
-                    badge.className = 'flex flex-col items-center gap-1 bg-slate-200 border-2 border-slate-300 border-dashed rounded-xl p-3 w-20 opacity-70';
-                } else {
-                    badge.className = 'flex flex-col items-center gap-1 bg-slate-100 border-2 border-slate-200 rounded-xl p-3 w-20 opacity-50';
+function restoreModuleInputs(moduleId) {
+    const key = getInputKey(moduleId);
+    if (!key) return false;
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        let count = 0;
+        document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(el => {
+            const id = el.id || el.name;
+            if (!id) return;
+            if (el.type === 'radio') {
+                const rk = 'radio_' + el.name;
+                if (data[rk] !== undefined && el.value === data[rk]) {
+                    el.checked = true;
+                    count++;
                 }
-                const icon = earned ? 'fa-medal' : (completed ? 'fa-circle-xmark' : 'fa-lock');
-                const iconColor = earned ? 'bg-amber-500 text-white' : (completed ? 'bg-slate-400 text-white' : 'bg-slate-300 text-slate-500');
-                const label = earned ? 'text-amber-800' : (completed ? 'text-slate-500' : 'text-slate-500');
-                badge.innerHTML = `
-                    <div class="w-10 h-10 ${iconColor} rounded-full flex items-center justify-center">
-                        <i class="fa-solid ${icon} text-lg"></i>
-                    </div>
-                    <p class="text-[10px] font-semibold text-center ${label}">M${idx + 1}</p>
-                `;
-                container.appendChild(badge);
-            });
-            const overall = getOverallProgress();
-            const masterBadge = document.createElement('div');
-            const isMaster = overall.badges === overall.total;
-            masterBadge.className = isMaster
-                ? 'flex flex-col items-center gap-1 bg-gradient-to-br from-purple-400 to-purple-600 border-2 border-purple-300 rounded-xl p-3 w-20 shadow-lg'
-                : 'flex flex-col items-center gap-1 bg-slate-100 border-2 border-slate-200 rounded-xl p-3 w-20 opacity-50';
-            masterBadge.innerHTML = `
-                <div class="w-10 h-10 ${isMaster ? 'bg-white text-purple-600' : 'bg-slate-300 text-slate-500'} rounded-full flex items-center justify-center">
-                    <i class="fa-solid ${isMaster ? 'fa-crown' : 'fa-lock'} text-lg"></i>
-                </div>
-                <p class="text-[10px] font-semibold text-center ${isMaster ? 'text-white' : 'text-slate-500'}">MASTER</p>
-            `;
-            container.appendChild(masterBadge);
-        }
-
-        function renderProgress() {
-            const overall = getOverallProgress();
-            document.getElementById('progressCompleted').innerText = overall.completed;
-            document.getElementById('progressTotal').innerText = overall.total;
-            document.getElementById('progressPercent').innerText = overall.percentage;
-            document.getElementById('progressBar').style.width = overall.percentage + '%';
-            const msg = document.getElementById('progressMessage');
-            if (overall.percentage === 0) msg.innerText = 'Mulai dari Modul 1!';
-            else if (overall.percentage < 40) msg.innerText = 'Lumayan, teruskan!';
-            else if (overall.percentage < 80) msg.innerText = 'Sudah setengah jalan, semangat!';
-            else if (overall.percentage < 100) msg.innerText = 'Hampir selesai, sedikit lagi!';
-            else msg.innerText = '🎉 Master Kesetimbangan Kimia! Luar biasa!';
-        }
-
-        // === Handle login form submit ===
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            console.log('[LOGIN] Form submit triggered');
-            const nama = document.getElementById('loginNama').value.trim();
-            const kelas = document.getElementById('loginKelas').value;
-            const absen = document.getElementById('loginAbsen').value.trim();
-            const nis = document.getElementById('loginNis').value.trim();
-            console.log('[LOGIN] Values:', { nama, kelas, absen, nis });
-            const errBox = document.getElementById('loginError');
-            errBox.classList.add('hidden');
-            const missing = [];
-            if (!nama) missing.push('Nama Lengkap');
-            if (!kelas) missing.push('Kelas (pilih dari dropdown)');
-            if (!absen) missing.push('No. Absen');
-            if (!nis) missing.push('NIS');
-            if (missing.length > 0) {
-                const errMsg = '⚠️ Mohon lengkapi field berikut dulu:\n\n• ' + missing.join('\n• ');
-                console.log('[LOGIN] Validation failed:', missing);
-                errBox.innerText = errMsg;
-                errBox.classList.remove('hidden');
-                try { alert(errMsg); } catch(e) { console.log('[LOGIN] alert blocked'); }
-                errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                if (!nama) document.getElementById('loginNama').focus();
-                else if (!kelas) document.getElementById('loginKelas').focus();
-                else if (!absen) document.getElementById('loginAbsen').focus();
-                else if (!nis) document.getElementById('loginNis').focus();
                 return;
             }
-            console.log('[LOGIN] Validation passed, logging in...');
-            const btn = document.getElementById('btnLogin');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
-            login(nama, kelas, absen, nis);
-            console.log('[LOGIN] User saved to localStorage');
-            showToast('✓ Login berhasil! Selamat belajar, ' + nama + '!', 'success');
-            setTimeout(() => {
-                renderPage();
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Mulai Belajar';
-            }, 800);
+            if (el.type === 'checkbox') return;
+            if (data[id] !== undefined && data[id] !== '') {
+                el.value = data[id];
+                count++;
+            }
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            const cbKey = 'cb_' + (el.id || el.name);
+            if (cbKey && data[cbKey] !== undefined) el.checked = data[cbKey];
+        });
+        return count > 0;
+    } catch (e) { return false; }
+}
+
+// === HELPER UI ===
+function showToast(message, type = 'success') {
+    const colors = {
+        success: 'bg-emerald-600',
+        error: 'bg-rose-600',
+        info: 'bg-blue-600'
+    };
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold opacity-0 translate-y-2 transition-all duration-300 z-[200]`;
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+    }, 10);
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 2500);
+}
+
+// === INIT: Pasang auto-save listener di modul pages ===
+window.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const moduleId = body?.dataset?.module;
+    if (!moduleId) return;
+    
+    if (!requireLogin()) return;
+    
+    const restored = restoreModuleInputs(moduleId);
+    if (restored) {
+        setTimeout(() => showToast('Progress tersimpan sebelumnya dipulihkan', 'info'), 800);
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target.matches('input, textarea, select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"], select')) {
+            saveModuleInputs(moduleId);
+        }
+    });
+});
+
+
+        function showModal(title, msg) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        function completeModule(scoreData) {
+            const moduleId = document.body.dataset.module;
+            const finalScore = scoreData || { totalScore: null, detail: 'Modul selesai tanpa kuis' };
+            
+            const allInputs = Array.from(document.querySelectorAll('textarea, input[type="text"], input[type="number"]'));
+            const filledCount = allInputs.filter(el => el.value.trim() !== '').length;
+            let badgeEarned = true;
+            if (filledCount < 3) {
+                badgeEarned = false;
+                showToast('⚠️ Modul selesai tanpa badge — jawaban kurang dari 3 field. Isi lebih lengkap untuk dapat medali!', 'info');
+            }
+            markModuleComplete(moduleId, finalScore, badgeEarned);
+            submitToSpreadsheet({
+                moduleId: moduleId.toUpperCase(),
+                moduleName: "Konsep Reaksi Dinamis",
+                pgScore: finalScore.pgScore || 0,
+                essayScore: finalScore.essayScore || 0,
+                totalScore: finalScore.totalScore || 0,
+                detail: finalScore.detail || ''
+            }).then(r => {
+                if (r.success) showToast('✓ Modul selesai & skor terkirim ke guru!', 'success');
+                else if (r.reason === 'not_configured') showToast('✓ Modul selesai (auto-submit belum dikonfigurasi)', 'success');
+                else showToast('✓ Modul selesai (lokal)', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1800);
+            });
+        }
+    </script>
+    <script>
+        // === KEGIATAN 1: KURVA KONSENTRASI INTERAKTIF (Canvas-based) ===
+        // Canvas lebih ramah html2canvas daripada SVG (tidak ada label terpotong)
+        let kurvaAnimTimer = null;
+        let kurvaProgress = 0;  // 0-100
+
+        function drawKurva(progress) {
+            // progress: 0 (awal) → 100 (setimbang penuh)
+            const canvas = document.getElementById('konsentrasiChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width, H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            // Layout
+            const padL = 70, padR = 20, padT = 20, padB = 50;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const yMax = 1.0;   // 1.0 M
+
+            // Grid + sumbu
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i <= 5; i++) {
+                const y = padT + (plotH * i / 5);
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(W - padR, y);
+                ctx.stroke();
+            }
+
+            // Sumbu Y (kiri) + label
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, H - padB);
+            ctx.stroke();
+            ctx.fillStyle = '#475569';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            const yLabels = ['1.0 M', '0.8 M', '0.6 M', '0.4 M', '0.2 M', '0.0 M'];
+            for (let i = 0; i <= 5; i++) {
+                const y = padT + (plotH * i / 5);
+                ctx.fillText(yLabels[i], padL - 8, y + 4);
+            }
+            // Label sumbu Y (rotasi)
+            ctx.save();
+            ctx.translate(15, padT + plotH / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText('Konsentrasi (M)', 0, 0);
+            ctx.restore();
+
+            // Sumbu X + label
+            ctx.beginPath();
+            ctx.moveTo(padL, H - padB);
+            ctx.lineTo(W - padR, H - padB);
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.fillStyle = '#475569';
+            // Mark t = 0, t1, t2, t_setimbang
+            const xPositions = [
+                { x: padL, label: 't = 0' },
+                { x: padL + plotW * 0.3, label: 't₁' },
+                { x: padL + plotW * 0.6, label: 't₂' },
+                { x: padL + plotW, label: 't_setimbang' }
+            ];
+            xPositions.forEach(p => {
+                ctx.fillText(p.label, p.x, H - padB + 18);
+                ctx.beginPath();
+                ctx.moveTo(p.x, H - padB);
+                ctx.lineTo(p.x, H - padB + 4);
+                ctx.stroke();
+            });
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText('Waktu →', padL + plotW / 2, H - padB + 35);
+
+            // Garis bantu kesetimbangan (mendatar dashed)
+            const ySetimbangH2 = 0.5;  // [H2], [I2] setimbang di 0.5 M
+            const ySetimbangHI = 1.0;  // [HI] setimbang di 1.0 M
+            ctx.strokeStyle = '#0d9488';
+            ctx.lineWidth = 0.8;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(padL, padT + plotH * (1 - ySetimbangH2 / yMax));
+            ctx.lineTo(W - padR, padT + plotH * (1 - ySetimbangH2 / yMax));
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(padL, padT + plotH * (1 - ySetimbangHI / yMax));
+            ctx.lineTo(W - padR, padT + plotH * (1 - ySetimbangHI / yMax));
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Fungsi konsentrasi sepanjang waktu (sigmoid-like exponential approach to equilibrium)
+            // progress 0 → 100 = t_awal → t_setimbang (dan seterusnya konstan)
+            function concHI(p) {
+                // HI naik dari 0 ke 1.0, mencapai setimbang di progress >= ~60
+                const tEq = 60;
+                if (p >= tEq) return 1.0;
+                return 1.0 * (1 - Math.exp(-3 * p / tEq));
+            }
+            function concH2(p) {
+                // H2 turun dari 1.0 ke 0.5, mencapai setimbang di progress >= 60
+                const tEq = 60;
+                if (p >= tEq) return 0.5;
+                return 1.0 - 0.5 * (1 - Math.exp(-3 * p / tEq));
+            }
+
+            // Gambar kurva H2/I2 (biru) — gambar dari progress 0 ke progress saat ini
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            const segments = 50;
+            for (let i = 0; i <= segments; i++) {
+                const p = (progress * i / segments);
+                const x = padL + (plotW * p / 100);
+                const conc = concH2(p);
+                const y = padT + plotH * (1 - conc / yMax);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Gambar kurva HI (merah)
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let i = 0; i <= segments; i++) {
+                const p = (progress * i / segments);
+                const x = padL + (plotW * p / 100);
+                const conc = concHI(p);
+                const y = padT + plotH * (1 - conc / yMax);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Titik akhir (penanda posisi saat ini)
+            const currConcH2 = concH2(progress);
+            const currConcHI = concHI(progress);
+            const currX = padL + (plotW * progress / 100);
+            // H2 dot
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.arc(currX, padT + plotH * (1 - currConcH2 / yMax), 5, 0, Math.PI * 2);
+            ctx.fill();
+            // HI dot
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(currX, padT + plotH * (1 - currConcHI / yMax), 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Status text
+            const status = document.getElementById('statusKurva');
+            if (status) {
+                if (progress >= 60) {
+                    status.innerHTML = "Status: <strong class='text-teal-700'>Kesetimbangan tercapai</strong> — v<sub>maju</sub> = v<sub>balik</sub>, konsentrasi konstan";
+                    status.classList.add('bg-teal-50', 'text-teal-800');
+                    status.classList.remove('bg-slate-50', 'text-slate-600');
+                } else if (progress > 0) {
+                    status.innerHTML = `Status: Reaksi berlangsung... [H₂]=[I₂]=${currConcH2.toFixed(2)} M, [HI]=${currConcHI.toFixed(2)} M`;
+                    status.classList.remove('bg-teal-50', 'text-teal-800');
+                    status.classList.add('bg-slate-50', 'text-slate-600');
+                } else {
+                    status.innerHTML = "Status: Sistem pada t = 0 (belum ada produk terbentuk)";
+                    status.classList.remove('bg-teal-50', 'text-teal-800');
+                    status.classList.add('bg-slate-50', 'text-slate-600');
+                }
+            }
+        }
+
+        function updateKurva(val) {
+            kurvaProgress = parseInt(val);
+            drawKurva(kurvaProgress);
+            // Stop animasi kalau user manual geser
+            if (kurvaAnimTimer) {
+                clearInterval(kurvaAnimTimer);
+                kurvaAnimTimer = null;
+                const lbl = document.getElementById('playLabel');
+                if (lbl) lbl.innerText = 'Play';
+                const icon = document.querySelector('#btnPlayKurva i');
+                if (icon) icon.className = 'fa-solid fa-play';
+            }
+        }
+
+        function toggleKurvaAnim() {
+            const lbl = document.getElementById('playLabel');
+            const icon = document.querySelector('#btnPlayKurva i');
+            if (kurvaAnimTimer) {
+                // Pause
+                clearInterval(kurvaAnimTimer);
+                kurvaAnimTimer = null;
+                if (lbl) lbl.innerText = 'Play';
+                if (icon) icon.className = 'fa-solid fa-play';
+            } else {
+                // Play — reset kalau sudah di akhir
+                if (kurvaProgress >= 100) kurvaProgress = 0;
+                if (lbl) lbl.innerText = 'Pause';
+                if (icon) icon.className = 'fa-solid fa-pause';
+                kurvaAnimTimer = setInterval(() => {
+                    kurvaProgress += 2;
+                    if (kurvaProgress > 100) {
+                        kurvaProgress = 100;
+                        clearInterval(kurvaAnimTimer);
+                        kurvaAnimTimer = null;
+                        if (lbl) lbl.innerText = 'Reset';
+                        if (icon) icon.className = 'fa-solid fa-rotate-left';
+                    }
+                    const slider = document.getElementById('sliderWaktuKurva');
+                    if (slider) slider.value = kurvaProgress;
+                    drawKurva(kurvaProgress);
+                }, 80);
+            }
+        }
+
+        // Init kurva saat halaman load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Pastikan canvas tergambar dengan state awal
+            setTimeout(() => drawKurva(0), 200);
         });
 
-        document.getElementById('btnLogin').addEventListener('click', (e) => {
-            console.log('[LOGIN] Button click detected');
-        });
+        // === KEGIATAN 1: SIMULASI TUMBUKAN MOLEKUL (Particle Collision) ===
+        // Konsep: molekul H2, I2, HI bergerak acak dalam wadah.
+        // Saat H2 + I2 tumbukan → 2 HI (reaksi maju, probabilitas tinggi).
+        // Saat 2 HI tumbukan → H2 + I2 (reaksi balik, probabilitas lebih rendah saat awal).
+        // Saat laju maju ≈ laju balik → kesetimbangan tercapai.
 
-        // === Init ===
-        renderPage();
+        const PARTICLE_W = 600, PARTICLE_H = 280;
+        const PARTICLE_RADIUS = 7;
+        let particles = [];
+        let particleAnimTimer = null;
+        let particleSpeed = 1;
+        let particleRunning = false;
+        let fwdCount = 0, bwdCount = 0;       // counter reaksi dalam window waktu
+        let fwdRate = 0, bwdRate = 0;          // laju per detik
+        let rateUpdateTimer = 0;
+        let eqStableCounter = 0;               // berapa detik laju stabil
+        
+        // Preset skenario awal
+        const PRESETS = {
+            standard:    { H2: 10, I2: 10, HI: 0 },
+            productOnly: { H2: 0,  I2: 0,  HI: 20 },
+            mixture:     { H2: 5,  I2: 5,  HI: 10 }
+        };
+
+        function makeParticle(type, x, y) {
+            const angle = Math.random() * Math.PI * 2;
+            const baseSpeed = 1.5;
+            return {
+                type: type,  // 'H2' | 'I2' | 'HI'
+                x: x || (PARTICLE_RADIUS + Math.random() * (PARTICLE_W - 2 * PARTICLE_RADIUS)),
+                y: y || (PARTICLE_RADIUS + Math.random() * (PARTICLE_H - 2 * PARTICLE_RADIUS)),
+                vx: Math.cos(angle) * baseSpeed,
+                vy: Math.sin(angle) * baseSpeed,
+                r: PARTICLE_RADIUS,
+                justReacted: 0  // counter untuk efek visual saat baru saja bereaksi
+            };
+        }
+
+        function initParticles(presetName) {
+            const preset = PRESETS[presetName] || PRESETS.standard;
+            particles = [];
+            for (let i = 0; i < preset.H2; i++) particles.push(makeParticle('H2'));
+            for (let i = 0; i < preset.I2; i++) particles.push(makeParticle('I2'));
+            for (let i = 0; i < preset.HI; i++) particles.push(makeParticle('HI'));
+            fwdCount = 0; bwdCount = 0;
+            fwdRate = 0; bwdRate = 0;
+            eqStableCounter = 0;
+            updateParticleCounters();
+            drawParticles();
+        }
+
+        function drawParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, PARTICLE_W, PARTICLE_H);
+            
+            // Latar wadah
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, PARTICLE_W, PARTICLE_H);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(1, 1, PARTICLE_W - 2, PARTICLE_H - 2);
+            
+            // Gambar partikel
+            for (const p of particles) {
+                let color, label;
+                if (p.type === 'H2') { color = '#3b82f6'; label = 'H₂'; }
+                else if (p.type === 'I2') { color = '#9333ea'; label = 'I₂'; }
+                else { color = '#f43f5e'; label = 'HI'; }
+                
+                // Efek glow saat baru reaksi
+                if (p.justReacted > 0) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r + 4 + p.justReacted, 0, Math.PI * 2);
+                    ctx.fillStyle = color + '40';
+                    ctx.fill();
+                    p.justReacted -= 0.3;
+                }
+                
+                // Body partikel
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                // Label
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 8px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, p.x, p.y);
+            }
+        }
+
+        function updateParticlePhysics() {
+            const speed = particleSpeed;
+            
+            // Update posisi
+            for (const p of particles) {
+                p.x += p.vx * speed;
+                p.y += p.vy * speed;
+                
+                // Pantul dari dinding
+                if (p.x < p.r) { p.x = p.r; p.vx = -p.vx; }
+                if (p.x > PARTICLE_W - p.r) { p.x = PARTICLE_W - p.r; p.vx = -p.vx; }
+                if (p.y < p.r) { p.y = p.r; p.vy = -p.vy; }
+                if (p.y > PARTICLE_H - p.r) { p.y = PARTICLE_H - p.r; p.vy = -p.vy; }
+            }
+            
+            // Deteksi tumbukan
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const a = particles[i], b = particles[j];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < a.r + b.r) {
+                        // Tumbukan fisika (pantul)
+                        const angle = Math.atan2(dy, dx);
+                        const overlap = (a.r + b.r) - dist;
+                        a.x -= Math.cos(angle) * overlap / 2;
+                        a.y -= Math.sin(angle) * overlap / 2;
+                        b.x += Math.cos(angle) * overlap / 2;
+                        b.y += Math.sin(angle) * overlap / 2;
+                        // Tukar velocity sepanjang normal (sederhana)
+                        const nx = Math.cos(angle), ny = Math.sin(angle);
+                        const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+                        const dot = dvx * nx + dvy * ny;
+                        if (dot < 0) {
+                            a.vx += dot * nx; a.vy += dot * ny;
+                            b.vx -= dot * nx; b.vy -= dot * ny;
+                        }
+                        
+                        // Cek reaksi kimia
+                        // Reaksi maju: H2 + I2 → 2 HI (probabilitas 0.7)
+                        if ((a.type === 'H2' && b.type === 'I2') || (a.type === 'I2' && b.type === 'H2')) {
+                            if (Math.random() < 0.7) {
+                                a.type = 'HI'; a.justReacted = 3;
+                                b.type = 'HI'; b.justReacted = 3;
+                                fwdCount++;
+                            }
+                        }
+                        // Reaksi balik: 2 HI → H2 + I2 (probabilitas 0.3 — lebih rendah)
+                        else if (a.type === 'HI' && b.type === 'HI') {
+                            if (Math.random() < 0.3) {
+                                a.type = 'H2'; a.justReacted = 3;
+                                b.type = 'I2'; b.justReacted = 3;
+                                bwdCount++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        function updateParticleCounters() {
+            const h2 = particles.filter(p => p.type === 'H2').length;
+            const i2 = particles.filter(p => p.type === 'I2').length;
+            const hi = particles.filter(p => p.type === 'HI').length;
+            
+            const elH2 = document.getElementById('countH2');
+            const elI2 = document.getElementById('countI2');
+            const elHI = document.getElementById('countHI');
+            if (elH2) elH2.innerText = h2;
+            if (elI2) elI2.innerText = i2;
+            if (elHI) elHI.innerText = hi;
+            
+            const elFwd = document.getElementById('rateFwd');
+            const elBwd = document.getElementById('rateBwd');
+            if (elFwd) elFwd.innerText = fwdRate.toFixed(1) + ' /s';
+            if (elBwd) elBwd.innerText = bwdRate.toFixed(1) + ' /s';
+            
+            // Status kesetimbangan
+            const eqEl = document.getElementById('eqStatus');
+            if (eqEl) {
+                // Kesetimbangan: laju maju ≈ laju balik (> 0)
+                if (fwdRate > 0 && bwdRate > 0 && Math.abs(fwdRate - bwdRate) < 0.5) {
+                    eqStableCounter++;
+                    if (eqStableCounter > 3) {
+                        eqEl.className = 'bg-emerald-100 border border-emerald-400 rounded-lg p-2 flex flex-col justify-center';
+                        eqEl.innerHTML = '<div class="text-xs text-emerald-700 font-semibold">Status</div><div class="text-sm font-bold text-emerald-800">✓ Setimbang</div>';
+                    }
+                } else {
+                    eqStableCounter = 0;
+                    if (fwdRate > 0 || bwdRate > 0) {
+                        eqEl.className = 'bg-amber-100 border border-amber-300 rounded-lg p-2 flex flex-col justify-center';
+                        eqEl.innerHTML = '<div class="text-xs text-amber-700 font-semibold">Status</div><div class="text-sm font-bold text-amber-800">Reaksi berjalan</div>';
+                    } else {
+                        eqEl.className = 'bg-slate-100 border border-slate-300 rounded-lg p-2 flex flex-col justify-center';
+                        eqEl.innerHTML = '<div class="text-xs text-slate-700 font-semibold">Status</div><div class="text-sm font-bold text-slate-700">Belum mulai</div>';
+                    }
+                }
+            }
+        }
+
+        function particleAnimLoop() {
+            updateParticlePhysics();
+            drawParticles();
+            
+            // Update laju setiap ~1 detik (60 frame)
+            rateUpdateTimer++;
+            if (rateUpdateTimer >= 30) {
+                fwdRate = fwdCount * 2;   // fwdCount dihitung dalam 0.5 detik → kali 2 = per detik
+                bwdRate = bwdCount * 2;
+                fwdCount = 0;
+                bwdCount = 0;
+                rateUpdateTimer = 0;
+                updateParticleCounters();
+            }
+        }
+
+        function toggleParticleSim() {
+            const lbl = document.getElementById('playParticleLabel');
+            const icon = document.querySelector('#btnPlayParticle i');
+            if (particleAnimTimer) {
+                // Pause
+                clearInterval(particleAnimTimer);
+                particleAnimTimer = null;
+                particleRunning = false;
+                if (lbl) lbl.innerText = 'Lanjut';
+                if (icon) icon.className = 'fa-solid fa-play';
+            } else {
+                // Play
+                particleRunning = true;
+                if (lbl) lbl.innerText = 'Jeda';
+                if (icon) icon.className = 'fa-solid fa-pause';
+                particleAnimTimer = setInterval(particleAnimLoop, 1000 / 30);  // 30 FPS
+            }
+        }
+
+        function resetParticleSim() {
+            if (particleAnimTimer) {
+                clearInterval(particleAnimTimer);
+                particleAnimTimer = null;
+            }
+            particleRunning = false;
+            const lbl = document.getElementById('playParticleLabel');
+            const icon = document.querySelector('#btnPlayParticle i');
+            if (lbl) lbl.innerText = 'Mulai';
+            if (icon) icon.className = 'fa-solid fa-play';
+            const preset = document.getElementById('presetSelect')?.value || 'standard';
+            initParticles(preset);
+        }
+
+        function changePreset() {
+            const preset = document.getElementById('presetSelect').value;
+            // Stop dulu kalau lagi jalan
+            if (particleAnimTimer) {
+                clearInterval(particleAnimTimer);
+                particleAnimTimer = null;
+                particleRunning = false;
+                const lbl = document.getElementById('playParticleLabel');
+                const icon = document.querySelector('#btnPlayParticle i');
+                if (lbl) lbl.innerText = 'Mulai';
+                if (icon) icon.className = 'fa-solid fa-play';
+            }
+            initParticles(preset);
+        }
+
+        function changeSpeed() {
+            const speedSelect = document.getElementById('speedSelect');
+            if (speedSelect) particleSpeed = parseFloat(speedSelect.value);
+        }
+
+        // === SCREENSHOT SIMULASI ===
+        // Capture canvas + overlay info (counter, laju, status, timestamp)
+        function ambilScreenshot() {
+            const srcCanvas = document.getElementById('particleCanvas');
+            if (!srcCanvas) {
+                showModal("Error", "Canvas simulasi tidak ditemukan.");
+                return;
+            }
+            
+            // Hitung jumlah partikel saat ini
+            const h2 = particles.filter(p => p.type === 'H2').length;
+            const i2 = particles.filter(p => p.type === 'I2').length;
+            const hi = particles.filter(p => p.type === 'HI').length;
+            const preset = document.getElementById('presetSelect')?.value || 'standard';
+            const presetLabels = {
+                standard: 'Standar (10 H₂ + 10 I₂)',
+                productOnly: 'Hanya Produk (20 HI)',
+                mixture: 'Campuran (5 H₂ + 5 I₂ + 10 HI)'
+            };
+            const statusText = document.getElementById('eqStatus')?.innerText || 'Status';
+            
+            // Buat canvas komposit: tinggi = srcCanvas + 80px header info
+            const HEADER_H = 90;
+            const comp = document.createElement('canvas');
+            comp.width = srcCanvas.width;
+            comp.height = srcCanvas.height + HEADER_H;
+            const ctx = comp.getContext('2d');
+            
+            // Background putih
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, comp.width, comp.height);
+            
+            // Header info
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 14px Inter, Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('LKPD Kesetimbangan Kimia — Simulasi Tumbukan Molekul', 12, 20);
+            
+            ctx.font = '12px Inter, Arial, sans-serif';
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Reaksi: H₂ + I₂ ⇌ 2HI', 12, 38);
+            ctx.fillText('Skenario: ' + (presetLabels[preset] || preset), 12, 54);
+            
+            // Timestamp
+            const now = new Date();
+            const ts = now.toLocaleString('id-ID');
+            ctx.textAlign = 'right';
+            ctx.fillText('Tangkap: ' + ts, comp.width - 12, 20);
+            
+            // Counter real-time di header
+            ctx.textAlign = 'left';
+            ctx.font = 'bold 12px Inter, Arial, sans-serif';
+            ctx.fillStyle = '#1e40af';  // H2 biru
+            ctx.fillText('● H₂: ' + h2, 12, 74);
+            ctx.fillStyle = '#7e22ce';  // I2 ungu
+            ctx.fillText('● I₂: ' + i2, 90, 74);
+            ctx.fillStyle = '#e11d48';  // HI merah
+            ctx.fillText('● HI: ' + hi, 170, 74);
+            
+            // Laju + status (kanan)
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#059669';
+            ctx.fillText('Laju maju: ' + fwdRate.toFixed(1) + ' /s', comp.width - 12, 48);
+            ctx.fillStyle = '#ea580c';
+            ctx.fillText('Laju balik: ' + bwdRate.toFixed(1) + ' /s', comp.width - 12, 64);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 12px Inter, Arial, sans-serif';
+            ctx.fillText(statusText.replace(/\s+/g, ' ').trim(), comp.width - 12, 80);
+            
+            // Draw src canvas di bawah header
+            ctx.drawImage(srcCanvas, 0, HEADER_H);
+            
+            // Garis pemisah header - canvas
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, HEADER_H);
+            ctx.lineTo(comp.width, HEADER_H);
+            ctx.stroke();
+            
+            // Convert ke PNG dan trigger download
+            comp.toBlob((blob) => {
+                if (!blob) {
+                    showModal("Gagal", "Tidak bisa membuat screenshot. Browser Anda mungkin memblokir fitur ini.");
+                    return;
+                }
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                const dateStr = now.toISOString().slice(0,16).replace(/[:T]/g, '-');
+                const filename = `Simulasi_Kesetimbangan_H2-${h2}_I2-${i2}_HI-${hi}_${dateStr}.png`;
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showModal("Screenshot Tersimpan! 📷", 
+                    `File <strong>${filename}</strong> telah diunduh di folder Download perangkat Anda.\n\nScreenshot berisi:\n• Visualisasi partikel saat ini\n• Counter H₂, I₂, HI\n• Laju maju & laju balik\n• Status kesetimbangan\n• Timestamp\n\nAnda bisa tempel screenshot ini di catatan digital atau kirim ke guru sebagai bukti observasi.`);
+            }, 'image/png');
+        }
+
+        // Init simulasi saat halaman load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => initParticles('standard'), 300);
+        });
     </script>
 </body>
 </html>
