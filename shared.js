@@ -1,5 +1,5 @@
 /* ============================================================
- * shared.js — Kimiaero Mini-LMS
+ * shared.js — Kimlero Mini-LMS
  * Berisi: Auth, Progress tracking, Auto-submit ke spreadsheet
  * Dipakai oleh: index.html + 5 modul HTML
  * ============================================================ */
